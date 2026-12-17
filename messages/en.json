@@ -694,5 +694,11 @@
         "body": "Hello, I'd love Connect Now to come to {city}."
       }
     }
+  },
+  "notFound": {
+    "title": "This outing doesn't exist.",
+    "text": "The link may have expired, or it was copied wrong.",
+    "home": "Back to home",
+    "help": "Need help?"
   }
 }

@@ -694,5 +694,11 @@
         "body": "Bonjour, j'aimerais que Connect Now arrive à {city}."
       }
     }
+  },
+  "notFound": {
+    "title": "Cette sortie n'existe pas.",
+    "text": "Le lien a peut-être expiré, ou il a été mal recopié.",
+    "home": "Retour à l'accueil",
+    "help": "Besoin d'aide ?"
   }
 }
