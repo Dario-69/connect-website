@@ -3,21 +3,20 @@ import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
 export const buttonVariants = {
-  primary: "bg-violet text-white hover:bg-violet/90",
-  secondary: "bg-graphite text-white hover:bg-graphite/90",
-  outline:
-    "border-2 border-violet text-violet hover:bg-violet hover:text-white",
-  ghost: "text-graphite hover:bg-gray/80",
+  primary: "bg-yellow text-ink hover:bg-ink hover:text-yellow",
+  secondary: "bg-ink text-white hover:bg-ink/85",
+  outline: "border-2 border-ink text-ink hover:bg-ink hover:text-white",
+  ghost: "text-ink hover:bg-ink/5",
 } as const;
 
 export const buttonSizes = {
-  sm: "h-9 px-4 text-sm",
-  md: "h-11 px-6 text-sm",
-  lg: "h-12 px-8 text-base",
+  sm: "h-10 px-5 text-sm",
+  md: "h-12 px-6 text-sm",
+  lg: "h-14 px-8 text-base",
 } as const;
 
 const baseStyles =
-  "inline-flex items-center justify-center gap-2 rounded-full font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50";
+  "inline-flex items-center justify-center gap-2 rounded-full font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50";
 
 export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: keyof typeof buttonVariants;
@@ -28,21 +27,14 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   (
     { className, variant = "primary", size = "md", type = "button", ...props },
     ref,
-  ) => {
-    return (
-      <button
-        ref={ref}
-        type={type}
-        className={cn(
-          baseStyles,
-          buttonVariants[variant],
-          buttonSizes[size],
-          className,
-        )}
-        {...props}
-      />
-    );
-  },
+  ) => (
+    <button
+      ref={ref}
+      type={type}
+      className={cn(baseStyles, buttonVariants[variant], buttonSizes[size], className)}
+      {...props}
+    />
+  ),
 );
 
 Button.displayName = "Button";
@@ -65,12 +57,7 @@ export function LinkButton({
   return (
     <Link
       href={href}
-      className={cn(
-        baseStyles,
-        buttonVariants[variant],
-        buttonSizes[size],
-        className,
-      )}
+      className={cn(baseStyles, buttonVariants[variant], buttonSizes[size], className)}
     >
       {children}
     </Link>

@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.datkominformatics.connect",
+      "sha256_cert_fingerprints": [
+        "C7:F2:72:EE:84:44:6F:08:23:2A:11:7C:94:2E:24:CA:1F:D8:A3:66:B9:7E:21:18:A8:C4:3B:CA:59:BB:A3:4E"
+      ]
+    }
+  }
+]

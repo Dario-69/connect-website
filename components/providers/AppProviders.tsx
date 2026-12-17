@@ -5,6 +5,7 @@ import Lenis from "lenis";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { lenisOptions } from "@/lib/animations";
+import { setLenis } from "@/lib/smooth-scroll";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -16,6 +17,9 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
   const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
+    // Le navigateur ne doit pas rétablir une ancienne position : chaque page s'ouvre en haut.
+    window.history.scrollRestoration = "manual";
+
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
@@ -24,6 +28,7 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
 
     const lenis = new Lenis(lenisOptions);
     lenisRef.current = lenis;
+    setLenis(lenis);
 
     lenis.on("scroll", ScrollTrigger.update);
 
@@ -37,6 +42,7 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
 
     return () => {
       cancelAnimationFrame(rafId);
+      setLenis(null);
       lenis.destroy();
       lenisRef.current = null;
     };

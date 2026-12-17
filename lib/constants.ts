@@ -1,77 +1,54 @@
-import type { NavItem, StageConfig, UserStage } from "@/types";
+import type { NavItem } from "@/types";
 
-/** Brand palette — source: book/overview.md */
+/** Palette Connect Now v3 : jaune primaire, les trois autres sans rôle fixe. */
 export const colors = {
-  violet: "#6E61FF",
-  violetSoft: "#B0A0FE",
-  graphite: "#1A1A1A",
+  yellow: "#FEC410",
+  blue: "#3898EC",
+  green: "#57A16C",
+  red: "#F04C59",
+  ink: "#111113",
+  cream: "#FFF8E5",
   white: "#FFFFFF",
-  gray: "#E9E9E9",
 } as const;
 
-export const APP_STORE_URL = "#";
-export const PLAY_STORE_URL = "#";
-export const CONTACT_EMAIL = "contact@connectnow.fr";
-export const SUPPORT_EMAIL = "support@connectnow.fr";
-export const PRIVACY_EMAIL = "privacy@connectnow.fr";
-
-export const USER_STAGES: UserStage[] = [
-  "aspirant",
-  "partant",
-  "nouveau",
-  "etabli",
-];
-
-export const STAGE_CONFIG: Record<UserStage, StageConfig> = {
-  aspirant: {
-    id: "aspirant",
-    href: "/parcours/aspirant",
-    accentClass: "text-violet-soft",
-  },
-  partant: {
-    id: "partant",
-    href: "/parcours/partant",
-    accentClass: "text-violet",
-  },
-  nouveau: {
-    id: "nouveau",
-    href: "/parcours/nouveau",
-    accentClass: "text-violet",
-  },
-  etabli: {
-    id: "etabli",
-    href: "/parcours/etabli",
-    accentClass: "text-graphite",
-  },
-};
+export const APP_STORE_URL = "https://apps.apple.com/app/id6450648447";
+export const PLAY_STORE_URL =
+  "https://play.google.com/store/apps/details?id=com.datkominformatics.connect";
+export const HELP_EMAIL = "hello@connectnow.fr";
+export const PRIVACY_EMAIL = "hello@connectnow.fr";
+/** Numéros d'urgence en France */
+export const EMERGENCY = { police: "17", europe: "112", sms: "114" } as const;
 
 export const MAIN_NAV: NavItem[] = [
-  { key: "journey", href: "/parcours" },
-  { key: "features", href: "/fonctionnalites" },
-  { key: "whyUs", href: "/pourquoi-connect-now" },
-  { key: "testimonials", href: "/temoignages" },
-  { key: "about", href: "/a-propos" },
+  { key: "howItWorks", href: "/#comment-ca-marche" },
+  { key: "safety", href: "/safety" },
+  { key: "help", href: "/help" },
 ];
 
-export const FOOTER_NAV: NavItem[] = [
-  { key: "universities", href: "/universites" },
-  { key: "support", href: "/support" },
-  { key: "legal", href: "/mentions-legales" },
+export const FOOTER_APP_NAV: NavItem[] = [
+  { key: "howItWorks", href: "/#comment-ca-marche" },
+  { key: "safety", href: "/safety" },
+  { key: "help", href: "/help" },
+  { key: "download", href: "/download" },
+];
+
+export const FOOTER_COMPANY_NAV: NavItem[] = [
+  { key: "about", href: "/about" },
+  { key: "press", href: "/press" },
+  { key: "cities", href: "/cities" },
+];
+
+export const FOOTER_LEGAL_NAV: NavItem[] = [
   { key: "privacy", href: "/privacy" },
-  { key: "terms", href: "/cgu" },
+  { key: "terms", href: "/terms" },
+  { key: "legal", href: "/legal-notice" },
+  { key: "deleteAccount", href: "/delete-account" },
 ];
-
-/** Layout & animation tokens */
-export const layout = {
-  maxWidth: "1280px",
-  headerHeight: "72px",
-  sectionPaddingY: "clamp(4rem, 10vw, 8rem)",
-} as const;
 
 export const motion = {
   duration: {
     fast: 0.2,
-    normal: 0.4,
+    normal: 0.5,
     slow: 0.8,
   },
   ease: {

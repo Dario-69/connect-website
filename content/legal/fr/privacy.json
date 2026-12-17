@@ -1,101 +1,122 @@
 {
   "title": "Politique de confidentialité",
-  "lastUpdated": "Dernière mise à jour : mai 2023",
+  "lastUpdated": "Dernière mise à jour : 17 décembre 2026",
+  "intro": "Connect Now forme de petits groupes pour sortir. Pour ça, on a besoin de quelques données, et de rien d'autre. Voici lesquelles, pourquoi, qui les voit et combien de temps on les garde.",
   "sections": [
     {
-      "title": "Responsable du traitement des données personnelles",
-      "paragraphs": [
-        "Le responsable du traitement des données personnelles est la start-up en formation DATKOM-INFORMATICS, représentée par OCCANSEY Komlan Marcel Darius.",
-        "Pour toute question concernant la protection des données personnelles, vous pouvez contacter le service juridique de l'application à privacy@connectnow.fr."
+      "title": "En bref",
+      "paragraphs": [],
+      "items": [
+        "On collecte le strict nécessaire pour former des groupes et sortir en sécurité.",
+        "Les autres membres ne voient jamais ton email, ton numéro, ta date de naissance ni ta position.",
+        "Pas de publicité. Tes données ne sont jamais vendues.",
+        "Tu supprimes ton compte quand tu veux, directement dans l'app."
       ]
     },
     {
-      "title": "Finalités du traitement des données personnelles",
+      "title": "Qui est responsable",
       "paragraphs": [
-        "Les données personnelles sont collectées et traitées pour les finalités suivantes :"
-      ],
-      "items": [
-        "Fournir des informations aux étudiants étrangers sur les études et la vie en France ;",
-        "Améliorer l'expérience utilisateur de l'application ;",
-        "Réaliser des analyses statistiques."
+        "Connect Now est édité par Datkom Informatics, représentée par Komlan Marcel Darius Occansey. C'est le responsable du traitement de tes données.",
+        "Pour toute question sur tes données : hello@connectnow.fr"
       ]
     },
     {
-      "title": "Catégories de données personnelles collectées et utilisées",
-      "paragraphs": [
-        "Les données personnelles collectées et utilisées sont les suivantes :"
-      ],
+      "title": "Les données que nous traitons",
+      "paragraphs": [],
       "items": [
-        "Informations d'identification : nom, prénom, adresse e-mail, numéro de téléphone ;",
-        "Informations de localisation : pays d'origine, ville de résidence en France, ville d'étude en France ;",
-        "Informations sur les études : domaine d'études, niveau d'études, établissement scolaire."
+        "Ton compte : ton adresse email (ou ton compte Google), ton prénom, ta date de naissance, ton genre, ta photo si tu en ajoutes une, tes centres d'intérêt et tes langues si tu les renseignes, la langue de l'app.",
+        "Ton numéro de téléphone, vérifié par un code reçu par SMS avant ta première demande.",
+        "Tes demandes : les jours et plages horaires où tu es libre, ta zone (position arrondie à environ 500 m et rayon de 3 à 10 km), ton envie, l'option « Entre femmes » et ton fuseau horaire.",
+        "Tes sorties : invitations, réponses, « Je suis là », messages du chat de groupe, avis après la sortie et absences signalées.",
+        "La sécurité : les personnes que tu bloques, les signalements que tu fais ou qui te concernent, les pauses et suspensions.",
+        "Les données techniques : le jeton de notification de ton téléphone, des mesures d'usage de l'app et les rapports de plantage."
       ]
     },
     {
-      "title": "Destinataires ou catégories de destinataires des données personnelles",
+      "title": "Pourquoi, et sur quelle base",
+      "paragraphs": [],
+      "items": [
+        "Faire fonctionner Connect Now (former les groupes, choisir l'heure et le lieu, le chat, les rappels) : c'est nécessaire au service que tu demandes, selon nos conditions d'utilisation.",
+        "Protéger les membres (vérifier l'âge et le numéro, traiter les signalements, appliquer la règle « Viens ou préviens », empêcher qu'une personne bloquée soit dans ton groupe) : notre intérêt légitime à garder les sorties sûres.",
+        "Comprendre l'usage de l'app et corriger les bugs : notre intérêt légitime. Tu peux t'y opposer en écrivant à hello@connectnow.fr.",
+        "Les notifications : seulement avec ton accord, donné à ton téléphone. Tu peux les couper à tout moment.",
+        "Ta position : demandée seulement quand tu choisis ta zone, jamais à l'ouverture de l'app."
+      ]
+    },
+    {
+      "title": "Ce que voient les autres membres",
       "paragraphs": [
-        "Les données personnelles peuvent être transmises aux destinataires suivants :"
+        "Avant que tu répondes « Je viens », l'invitation montre le lieu, l'heure, la taille du groupe et la tranche d'âge. Aucun nom, aucune photo, dans un sens comme dans l'autre.",
+        "Une fois que tu as dit « Je viens », les membres confirmés de ta sortie voient ton prénom, ta photo et tes messages dans le chat du groupe.",
+        "Personne ne voit jamais ton email, ton numéro, ta date de naissance ni ta position. Une personne signalée absente ne sait pas qui l'a signalée, et une personne que tu bloques n'est pas prévenue."
+      ]
+    },
+    {
+      "title": "Combien de temps on les garde",
+      "paragraphs": [],
+      "items": [
+        "Ton compte : tant qu'il existe. Il est effacé quand tu le supprimes.",
+        "Ta position : effacée dès que ta sortie est maintenue, que tu retires ta demande ou que ta dernière disponibilité est passée.",
+        "Les messages du chat : effacés 24 h après la fin de la sortie.",
+        "Les absences signalées : effacées à la fermeture du chat. Seul le compteur d'absences reste, remis à zéro après une pause.",
+        "Les signalements : conservés, avec une copie du message signalé, pour protéger les membres, même après la suppression d'un compte.",
+        "Une pause ou une suspension en cours : si tu supprimes ton compte, elle reste liée à une empreinte chiffrée de ton numéro (SHA-256), jamais au numéro lui-même. Une pause terminée est effacée.",
+        "Les statistiques : comptées par semaine, sans identifier personne."
+      ]
+    },
+    {
+      "title": "Nos prestataires",
+      "paragraphs": [
+        "Ils traitent tes données pour notre compte, seulement pour ce qui suit :"
       ],
       "items": [
-        "Les membres du personnel de l'entreprise chargés de la gestion de l'application ;",
-        "Les services publics exclusivement pour répondre aux obligations légales ;",
-        "S'il y a lieu, les juridictions concernées, autorités de police ou de gendarmerie en cas de vol ou de réquisition judiciaire, secours ;",
-        "Le personnel habilité des partenaires de l'entreprise impliqués dans l'amélioration de l'application."
+        "Google Firebase : connexion, base de données, stockage des photos, serveurs, notifications, mesures d'usage et rapports de plantage.",
+        "Google Maps Platform : trouver un lieu public ouvert près du milieu du groupe. Google reçoit une zone, pas ton identité.",
+        "OpenFreeMap : afficher la carte. Ses serveurs voient la zone affichée (arrondie à 500 m) et l'adresse réseau de ton téléphone.",
+        "Google, si tu te connectes avec ton compte Google.",
+        "Vercel : héberger ce site."
       ],
       "paragraphsAfter": [
-        "Vos données personnelles ne sont communiquées, échangées, vendues ou louées à aucune autre personne que celles mentionnées ci-dessus."
+        "Nous ne vendons ni ne louons tes données, et nous ne faisons pas de publicité."
       ]
     },
     {
-      "title": "Transferts de données personnelles vers des pays tiers",
+      "title": "Transferts hors de l'Union européenne",
       "paragraphs": [
-        "DATKOM-INFORMATICS n'entend pas transférer vos données personnelles en dehors de l'Union européenne dans le cadre des traitements dont elle est responsable.",
-        "Dans l'hypothèse où DATKOM-INFORMATICS devrait le faire, elle vous en informerait en indiquant les mesures prises afin de contrôler ce transfert et s'assurer du respect de la confidentialité de vos données personnelles."
+        "Certains serveurs de Google, dont ceux qui font tourner les fonctions de l'app, sont aux États-Unis. Ces transferts sont encadrés par le Data Privacy Framework UE–États-Unis, auquel Google adhère, et par les clauses contractuelles types de la Commission européenne."
       ]
     },
     {
-      "title": "Durée de conservation des données personnelles",
+      "title": "Tes droits",
       "paragraphs": [
-        "Nous conservons les données personnelles des utilisateurs aussi longtemps que nécessaire pour fournir les services demandés, sauf si une période de conservation plus longue est requise par la loi ou pour se conformer à une obligation légale."
+        "Tu peux accéder à tes données, les corriger, les faire effacer, en limiter l'usage, t'opposer à certains traitements, les récupérer dans un format lisible, et donner des directives sur leur sort après ton décès.",
+        "Ton prénom et ta photo se modifient dans l'app. Ta date de naissance et ton genre ne se modifient pas dans l'app : écris-nous.",
+        "Pour supprimer ton compte : Profil, puis Paramètres, puis « Supprimer mon compte ». Tout est expliqué sur la page Supprimer mon compte.",
+        "Pour exercer un droit : hello@connectnow.fr. On te répond sous un mois. Tu peux aussi saisir la CNIL : www.cnil.fr"
       ]
     },
     {
-      "title": "Modifications de la politique de confidentialité",
+      "title": "Âge minimum",
       "paragraphs": [
-        "Nous nous réservons le droit de modifier cette politique de confidentialité à tout moment. Les utilisateurs seront informés des modifications par le biais de notre application mobile ou par d'autres moyens appropriés.",
-        "Si vous avez des questions ou des préoccupations concernant cette politique de confidentialité, n'hésitez pas à nous contacter à support@connectnow.fr."
+        "Connect Now est réservé aux personnes de 18 ans et plus. Si nous apprenons qu'un compte appartient à une personne mineure, il est supprimé."
       ]
     },
     {
-      "title": "Droits des personnes concernées",
+      "title": "Sécurité de tes données",
       "paragraphs": [
-        "Vous disposez des droits suivants concernant vos données personnelles :"
-      ],
-      "items": [
-        "Le droit d'accéder à vos données personnelles et d'en obtenir une copie ;",
-        "Le droit de demander la rectification de vos données personnelles ;",
-        "Le droit de demander l'effacement de vos données personnelles ;",
-        "Le droit de vous opposer au traitement de vos données personnelles ;",
-        "Le droit de demander la limitation du traitement de vos données personnelles ;",
-        "Le droit à la portabilité de vos données personnelles."
-      ],
-      "paragraphsAfter": [
-        "Vous pouvez exercer les droits mentionnés ci-dessus par simple demande par email à privacy@connectnow.fr.",
-        "Quel que soit le droit invoqué, vous devez justifier de votre identité par tout moyen et justifier d'un motif légitime lorsque celui-ci est exigé par la loi (notamment en cas d'opposition au traitement).",
-        "Pour mieux connaître vos droits, vous pouvez également consulter le site internet de la CNIL, accessible à l'adresse suivante : http://cnil.fr."
+        "Les échanges entre l'app et nos serveurs sont chiffrés. Chaque compte n'est lisible que par son titulaire et par l'équipe de modération. Le chat n'est pas chiffré de bout en bout, pour que l'équipe puisse vérifier un message signalé."
       ]
     },
     {
-      "title": "Droit de retirer son consentement",
+      "title": "Le site connectnow.fr",
       "paragraphs": [
-        "Si le traitement de vos données personnelles est fondé sur votre consentement, vous avez le droit de retirer votre consentement à tout moment."
+        "Ce site n'utilise ni publicité ni mesure d'audience. Il dépose un seul cookie technique, pour retenir ta langue."
       ]
     },
     {
-      "title": "Mesures de sécurité",
+      "title": "Changements",
       "paragraphs": [
-        "DATKOM-INFORMATICS et ses éventuels sous-traitants s'engagent à mettre en œuvre toutes les mesures techniques et organisationnelles afin d'assurer la sécurité de ses traitements de données personnelles et la confidentialité de vos données, en application de la Loi informatique et Libertés et du RGPD.",
-        "A ce titre, DATKOM-INFORMATICS prend les précautions utiles, au regard de la nature de vos données et des risques présentés par ses traitements de données, pour préserver la sécurité des données et, notamment, empêcher qu'elles soient déformées, endommagées, ou que des tiers non autorisés y aient accès (protection physique des locaux, procédé d'authentification des internautes avec accès personnel et sécurisé via des identifiants et mots de passe confidentiels, journalisation des connexions, chiffrement de certaines données, etc.)."
+        "Si cette politique change de façon importante, on te prévient dans l'app avant que le changement s'applique."
       ]
     }
   ]

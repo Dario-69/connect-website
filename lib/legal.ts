@@ -1,51 +1,28 @@
+import { setRequestLocale } from "next-intl/server";
 import type { LegalDocument, LegalPageKey } from "@/types/legal";
 import privacyFr from "@/content/legal/fr/privacy.json";
 import privacyEn from "@/content/legal/en/privacy.json";
-import cguFr from "@/content/legal/fr/cgu.json";
-import cguEn from "@/content/legal/en/cgu.json";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import termsFr from "@/content/legal/fr/terms.json";
+import termsEn from "@/content/legal/en/terms.json";
+import noticeFr from "@/content/legal/fr/legal-notice.json";
+import noticeEn from "@/content/legal/en/legal-notice.json";
 
+/** Textes légaux v3, un fichier par page et par langue dans `content/legal`. */
 const LEGAL_DOCUMENTS: Record<
   "fr" | "en",
-  Record<"privacy" | "terms", LegalDocument>
+  Record<LegalPageKey, LegalDocument>
 > = {
-  fr: { privacy: privacyFr, terms: cguFr },
-  en: { privacy: privacyEn, terms: cguEn },
-};
-
-const MENTIONS_SECTIONS = {
-  sections: 3,
-  paragraphs: [2, 1, 1] as number[],
+  fr: { privacy: privacyFr, terms: termsFr, mentions: noticeFr },
+  en: { privacy: privacyEn, terms: termsEn, mentions: noticeEn },
 };
 
 export async function buildLegalPageProps(
   locale: string,
   pageKey: LegalPageKey,
-) {
+): Promise<LegalDocument & { current: LegalPageKey }> {
   setRequestLocale(locale);
-
-  if (pageKey === "privacy" || pageKey === "terms") {
-    const lang = locale === "en" ? "en" : "fr";
-    return LEGAL_DOCUMENTS[lang][pageKey];
-  }
-
-  const t = await getTranslations({
-    locale,
-    namespace: `pages.legal.${pageKey}`,
-  });
-  const tLegal = await getTranslations({ locale, namespace: "pages.legal" });
-
-  const sections = Array.from({ length: MENTIONS_SECTIONS.sections }, (_, i) => ({
-    title: t(`sections.${i}.title`),
-    paragraphs: Array.from(
-      { length: MENTIONS_SECTIONS.paragraphs[i] },
-      (_, j) => t(`sections.${i}.paragraphs.${j}`),
-    ),
-  }));
-
   return {
-    title: t("title"),
-    lastUpdated: tLegal("lastUpdated"),
-    sections,
+    ...LEGAL_DOCUMENTS[locale === "en" ? "en" : "fr"][pageKey],
+    current: pageKey,
   };
 }

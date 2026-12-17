@@ -1,15 +1,17 @@
 {
   "metadata": {
-    "title": "Connect Now — International Student Integration in France",
-    "description": "The mobile companion that guides international students through admin steps, connects them with a peer community, and supports them from aspiration to settling in France."
+    "title": "Connect Now — Group outings, zero planning",
+    "description": "Tell us when you're free. Connect Now forms a small group near you, picks the time and place, and lets you know. Free, 18+.",
+    "keywords": "go out, meet new people, make friends, new city, things to do, group outings, hangout app, Paris, coffee, bowling, karaoke, afterwork"
   },
   "common": {
     "brand": "Connect Now",
-    "slogan": "We can, Together",
-    "tagline": "Your guide. Your community. Your France.",
-    "downloadApp": "Download the app",
-    "learnMore": "Learn more",
-    "comingSoon": "Coming soon",
+    "slogan": "Free? We'll handle the rest.",
+    "downloadApp": "Get the app",
+    "stores": {
+      "appleLabel": "Download on the",
+      "googleLabel": "Get it on"
+    },
     "locale": {
       "fr": "Français",
       "en": "English"
@@ -17,592 +19,680 @@
     "mobileMenu": {
       "open": "Open menu",
       "close": "Close menu"
-    }
+    },
+    "breadcrumbHome": "Home"
   },
   "nav": {
     "home": "Home",
-    "journey": "Journey",
-    "features": "Features",
-    "whyUs": "Why Connect Now",
-    "testimonials": "Testimonials",
-    "about": "About",
+    "howItWorks": "How it works",
+    "safety": "Safety",
+    "help": "Help",
     "download": "Download",
-    "universities": "Universities"
-  },
-  "stages": {
-    "aspirant": {
-      "label": "The Aspirant",
-      "shortLabel": "Aspirant",
-      "headline": "Prepare your project without getting lost",
-      "description": "Applications, Campus France, Parcoursup, visa — Connect Now supports you even before you leave."
-    },
-    "partant": {
-      "label": "The Departing",
-      "shortLabel": "Departing",
-      "headline": "Everything's approved — now the essentials",
-      "description": "Housing, bank account, insurance — the final weeks before departure, mapped out for you."
-    },
-    "nouveau": {
-      "label": "The Newcomer",
-      "shortLabel": "Newcomer",
-      "headline": "Welcome — we're here for your first 12 months",
-      "description": "Residence permit, CAF, social security, network — ask your questions, move forward with your community."
-    },
-    "etabli": {
-      "label": "The Established",
-      "shortLabel": "Established",
-      "headline": "You know the way — share it",
-      "description": "Become a mentor, share your experience, and help newcomers succeed in their integration."
-    }
+    "about": "About",
+    "press": "Press",
+    "cities": "Coming to your city"
   },
   "home": {
     "hero": {
-      "title": "You don't have to navigate alone.",
-      "subtitle": "Connect Now is the local friend you wish you had from day one.",
-      "cta": "Download for free",
-      "mockupLabel": "Guide · Community · Admin steps",
-      "mockupBadge": "Free · 100% for students"
-    },
-    "stages": {
-      "eyebrow": "Your journey",
-      "title": "Where are you in your project?",
-      "description": "Connect Now adapts to every stage — from preparing your application to becoming a mentor.",
-      "cta": "Explore"
-    },
-    "problem": {
-      "eyebrow": "The reality",
-      "title": "international students. Three struggles at once.",
-      "description": "These problems aren't independent — they reinforce each other and create vulnerability at the most critical moment.",
-      "stat": "international students in France every year",
-      "items": {
-        "admin": {
-          "title": "Opaque admin steps",
-          "description": "CAF, social security, residence permit, CVEC — a maze without local reference points."
-        },
-        "isolation": {
-          "title": "Isolation from day one",
-          "description": "No network, no trusted peers, no one to ask the small questions that block everything."
-        },
-        "info": {
-          "title": "Scattered information",
-          "description": "Between inaccessible official sites and saturated WhatsApp groups, nobody knows where to look."
-        }
-      }
-    },
-    "pillars": {
-      "eyebrow": "The solution",
-      "title": "Three pillars. One app.",
-      "description": "Connect Now combines what no one else brings together: utility, human connection, and credibility.",
-      "items": {
-        "guide": {
-          "title": "Specialized AI guide",
-          "description": "Nebula knows the nuances of French admin for international students. Ask your question, get the right answer — no jargon."
-        },
-        "community": {
-          "title": "Peer community",
-          "description": "Thousands of students like you sharing, helping each other, and moving forward together — filtered, reliable, human."
-        },
-        "journey": {
-          "title": "Personalized journey",
-          "description": "From aspiration to settling in, a timeline that adapts to your stage and reminds you what really matters."
-        }
-      }
-    },
-    "compare": {
-      "eyebrow": "Why Connect Now",
-      "title": "Not them. Us.",
-      "description": "We don't replace institutions — we fill what they don't cover.",
-      "columns": {
-        "campusFrance": "Campus France",
-        "whatsapp": "WhatsApp",
-        "chatgpt": "ChatGPT",
-        "connectNow": "Connect Now"
+      "titleLine1": "Free?",
+      "titleLine2": "We'll handle",
+      "subtitle": "Tell us when you're free. Connect Now forms a small group near you, picks the time and place, and lets you know.",
+      "proofs": {
+        "group": "3 to 6 people",
+        "place": "Public place",
+        "free": "Free"
       },
-      "rows": {
-        "specialized": "Specialized FR admin steps",
-        "community": "Peer community",
-        "postArrival": "Post-arrival support",
-        "humanVoice": "Human voice & lived experience",
-        "free": "100% free"
+      "mockup": {
+        "label": "Your outing is ready",
+        "activity": "Drinks",
+        "when": "Thursday · 7 pm",
+        "place": "Paris 11e",
+        "group": "5 people · 25-34",
+        "accept": "I'm in",
+        "decline": "Not this time",
+        "chipFound": "Group found",
+        "chipKey": "Today's key: giraffe in pyjamas"
       },
-      "values": {
-        "yes": "Yes",
-        "no": "No",
-        "partial": "Partial",
-        "unreliable": "Unreliable",
-        "generic": "Generic",
-        "informal": "Informal",
-        "cold": "Cold"
+      "titleHighlight": "the rest."
+    },
+    "how": {
+      "title": "One question. We do the rest.",
+      "steps": {
+        "free": {
+          "title": "Tell us when you're free",
+          "text": "One or more days, a window of at least 2 hours."
+        },
+        "group": {
+          "title": "We form your group",
+          "text": "3 to 6 people near you. The app picks the time and a public place."
+        },
+        "go": {
+          "title": "Say yes, then go",
+          "text": "Say “I'm in” and the chat opens. All that's left is to go."
+        }
+      },
+      "note": "Group found or not, you'll know at least 24 hours before.",
+      "chat": {
+        "you": "I'm free Saturday, between 2 and 6 pm.",
+        "app": "4 people are free near you. Meet on Saturday at 4 pm, at a café in Paris 11e.",
+        "reply": "I'm in!",
+        "youLabel": "You",
+        "appLabel": "Connect Now"
       }
     },
-    "testimonials": {
-      "eyebrow": "Real stories",
-      "title": "Real journeys, real voices",
+    "moods": {
+      "title": "Coffee, bowling, karaoke…",
+      "description": "12 moods to pick from. Or none: let us surprise you.",
       "items": {
-        "aspirant": {
-          "quote": "I was waiting for my visa without knowing where to start. Connect Now gave me a clear checklist — I stopped panicking.",
-          "author": "Amara, Senegal",
-          "stage": "Aspirant"
+        "coffee": "Coffee",
+        "meal": "Meal",
+        "brunch": "Brunch",
+        "drinks": "Drinks",
+        "walk": "Walk",
+        "picnic": "Picnic",
+        "games": "Board games",
+        "bowling": "Bowling",
+        "billiards": "Pool",
+        "karaoke": "Karaoke",
+        "cinema": "Cinema",
+        "museum": "Museum"
+      }
+    },
+    "notDating": {
+      "title": "Not a date. Just an outing.",
+      "items": {
+        "swipe": {
+          "title": "No swiping",
+          "text": "You don't pick anyone, nobody picks you. The app forms the group."
         },
-        "nouveau": {
-          "quote": "CAF, prefecture, social security… I asked my questions at 11pm and got an answer from someone who'd been through the same struggle.",
-          "author": "Lin, China",
-          "stage": "Newcomer"
+        "profile": {
+          "title": "No profiles to judge",
+          "text": "Before you say yes, no names and no photos. You accept an outing, not a person."
         },
-        "etabli": {
-          "quote": "Today I help newcomers in the app. It's exactly the companion I wish I'd had when I arrived.",
-          "author": "Karim, Morocco",
-          "stage": "Established"
+        "dm": {
+          "title": "No private messages",
+          "text": "Just one chat, the group's. It's deleted 24 hours after the outing."
         }
       }
+    },
+    "safety": {
+      "title": "In a group, in a public place, among adults.",
+      "description": "Here's what's in place, for everyone.",
+      "items": {
+        "age": {
+          "title": "18+ only",
+          "text": "With a verified phone number."
+        },
+        "group": {
+          "title": "Never one-on-one",
+          "text": "Fewer than 3 confirmed: it's cancelled."
+        },
+        "place": {
+          "title": "Public places",
+          "text": "Open and well rated, picked by the app."
+        },
+        "women": {
+          "title": "\"Women only\" option",
+          "text": "To go out with women only."
+        },
+        "report": {
+          "title": "Report, block",
+          "text": "In one tap, without them knowing."
+        },
+        "chat": {
+          "title": "A chat that fades",
+          "text": "It disappears 24 h after the outing."
+        }
+      },
+      "rule": {
+        "title": "Show up or let them know.",
+        "text": "Two no-shows without warning: a two-week pause."
+      },
+      "more": "All about safety"
+    },
+    "friends": {
+      "title": "Start your own outing.",
+      "text": "Share the link with your friends. At 3, we find the place and the chat opens.",
+      "points": {
+        "link": "Just one link to share",
+        "three": "At 3, the outing is on",
+        "anywhere": "Anywhere, even where Connect Now is just starting"
+      },
+      "joined": "3 out of 3: you're on"
+    },
+    "faq": {
+      "title": "Questions",
+      "items": {
+        "free": {
+          "q": "Does it cost anything?",
+          "a": "No, Connect Now is free."
+        },
+        "where": {
+          "q": "Does it work in my city?",
+          "a": "The app is available everywhere. Groups form faster in the Paris area, where we're starting. Elsewhere, start an outing with two friends: people nearby can join you."
+        },
+        "who": {
+          "q": "Who will I go out with?",
+          "a": "People aged 18 and over, free at the same time as you and close to you. The invite shows the group size and age range."
+        },
+        "noGroup": {
+          "q": "What if no group is found?",
+          "a": "You'll know at least 24 hours before. Try again with other days, or start an outing with your friends."
+        },
+        "cancel": {
+          "q": "I can't make it anymore. What do I do?",
+          "a": "Let them know in the app: your seat goes to someone else. Two no-shows without notice mean a two-week break."
+        },
+        "dating": {
+          "q": "Is it a dating app?",
+          "a": "No. No swiping, no profiles, no private messages. We go out as a group to have a good time."
+        }
+      },
+      "more": "Another question? Write to us at"
     },
     "cta": {
-      "title": "The companion you wish you had from day one.",
-      "subtitle": "Free. No in-app purchases. Install and move forward.",
-      "button": "Download Connect Now"
+      "title": "Your Saturday already has plans.",
+      "subtitle": "It just doesn't know it yet.",
+      "text": "Get Connect Now and tell us when you're free."
     }
   },
+  "footer": {
+    "appTitle": "The app",
+    "legalTitle": "Legal",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "legal": "Legal notice",
+    "deleteAccount": "Delete my account",
+    "copyright": "© {year} Connect Now. All rights reserved.",
+    "madeIn": "An app by Datkom Informatics.",
+    "companyTitle": "Company"
+  },
   "pages": {
-    "parcours": {
-      "meta": {
-        "title": "Student Journey — Connect Now",
-        "description": "From aspiration to settling in: discover how Connect Now supports you at every stage of your project in France."
-      },
-      "hero": {
-        "eyebrow": "Your journey",
-        "title": "Four stages. One companion.",
-        "description": "Wherever you are — Connect Now adapts its content, community, and reminders to your exact stage."
-      },
-      "cta": {
-        "title": "Find your stage in the app",
-        "subtitle": "Onboarding places you in the right spot from the very first open."
-      }
-    },
-    "stageDetail": {
-      "challengesTitle": "Your challenges at this stage",
-      "stepsTitle": "How Connect Now helps",
-      "appTitle": "In the app",
-      "otherStages": "Other stages",
-      "cta": {
-        "title": "Activate your journey in the app",
-        "subtitle": "Download Connect Now and select your stage for tailored support."
-      },
-      "aspirant": {
+    "legal": {
+      "toc": "Contents",
+      "privacy": {
         "meta": {
-          "title": "The Aspirant — Prepare your project | Connect Now",
-          "description": "Applications, Campus France, Parcoursup, visa: Connect Now supports you before you leave."
-        },
-        "hero": {
-          "eyebrow": "The Aspirant",
-          "title": "Prepare your project without getting lost",
-          "description": "You're building your application, waiting for your visa — Connect Now prepares the ground during this waiting phase."
-        },
-        "challenges": {
-          "0": "Understanding Campus France and procedures based on your country of origin",
-          "1": "Managing visa wait anxiety without knowing if you're missing a step",
-          "2": "Finding reliable info on studying in France, drowned in contradictory sources"
-        },
-        "steps": {
-          "0": "Personalized checklist based on your country and study level",
-          "1": "Nebula AI guide for your pre-departure procedure questions",
-          "2": "Community of aspirants going through the same wait as you"
-        },
-        "app": "On install, select \"Aspirant\" to unlock your pre-departure journey with tailored reminders and resources."
-      },
-      "partant": {
-        "meta": {
-          "title": "The Departing — Final weeks before departure | Connect Now",
-          "description": "Visa approved: housing, bank, insurance. Connect Now maps your critical steps before departure."
-        },
-        "hero": {
-          "eyebrow": "The Departing",
-          "title": "Everything's approved — now the essentials",
-          "description": "The weeks before departure are the most stressful. Connect Now has mapped them so nothing catches you off guard."
-        },
-        "challenges": {
-          "0": "Finding housing remotely without a local network",
-          "1": "Opening a bank account and getting insurance before arrival",
-          "2": "Organizing your arrival: transport, first day, documents to carry"
-        },
-        "steps": {
-          "0": "\"X weeks before departure\" timeline with clear priorities",
-          "1": "Actionable housing, bank, and insurance guides",
-          "2": "Connect with students already on the ground in your host city"
-        },
-        "app": "Switch to Departing mode in the app: your timeline updates with critical steps to finalize before your flight."
-      },
-      "nouveau": {
-        "meta": {
-          "title": "The Newcomer — Your first 12 months | Connect Now",
-          "description": "Residence permit, CAF, social security, network: Connect Now supports you during your first 12 months in France."
-        },
-        "hero": {
-          "eyebrow": "The Newcomer",
-          "title": "Welcome — we're here for your first 12 months",
-          "description": "You just arrived or you've been here a few months. Every step matters — Connect Now guides you through."
-        },
-        "challenges": {
-          "0": "Validating your residence permit and understanding prefecture timelines",
-          "1": "Submitting CAF and social security requests without missing a deadline",
-          "2": "Building a social network when you don't know anyone locally"
-        },
-        "steps": {
-          "0": "Nebula answers your admin questions 24/7, without jargon",
-          "1": "Local community by city and university",
-          "2": "Automatic reminders so you never miss a critical deadline"
-        },
-        "app": "Newcomer mode activates your integration timeline: residence permit, CAF, social security, CVEC — step by step, at the right time."
-      },
-      "etabli": {
-        "meta": {
-          "title": "The Established — Become a mentor | Connect Now",
-          "description": "Been here over a year? Share your experience and help newcomers succeed with Connect Now."
-        },
-        "hero": {
-          "eyebrow": "The Established",
-          "title": "You know the way — share it",
-          "description": "Your experience is gold for a Newcomer. Become the companion you wish you had when you arrived."
-        },
-        "challenges": {
-          "0": "Wanting to give back to the community that helped you",
-          "1": "Turning your experience into a useful resource for newcomers",
-          "2": "Staying connected to your city's student diaspora"
-        },
-        "steps": {
-          "0": "Mentor program: answer Newcomers' questions",
-          "1": "Badges and recognition for your community contribution",
-          "2": "Access to events and established peer groups"
-        },
-        "app": "Enable Established mode to become a mentor, share your tips, and support students who are arriving."
-      }
-    },
-    "features": {
-      "meta": {
-        "title": "Features — Connect Now",
-        "description": "Nebula AI guide, peer community, and personalized journey: discover Connect Now's three pillars."
-      },
-      "hero": {
-        "eyebrow": "Features",
-        "title": "Three pillars. One app.",
-        "description": "Connect Now brings together what no one else combines: a specialized guide, an authentic community, and a journey that evolves with you."
-      },
-      "items": {
-        "guide": {
-          "title": "Nebula AI Guide",
-          "description": "AI trained on French admin steps for international students — not a generic ChatGPT.",
-          "points": {
-            "0": "Verified answers, no admin jargon",
-            "1": "Contextualized to your stage and city",
-            "2": "Available 24/7, even at 2am"
-          }
-        },
-        "community": {
-          "title": "Peer community",
-          "description": "The best of a trusted WhatsApp group — without the noise, rumors, and false info.",
-          "points": {
-            "0": "Groups by city, university, and origin",
-            "1": "Moderated mutual help and verified content",
-            "2": "Real students, not bots"
-          }
-        },
-        "journey": {
-          "title": "Personalized journey",
-          "description": "A smart timeline that knows where you are and what's next.",
-          "points": {
-            "0": "4 stages: Aspirant, Departing, Newcomer, Established",
-            "1": "Reminders before every critical deadline",
-            "2": "Actionable checklists, not endless FAQs"
-          }
+          "title": "Privacy policy",
+          "description": "The data Connect Now uses, why, who sees it and how long we keep it. And how to delete your account."
         }
       },
-      "cta": {
-        "title": "Try Connect Now for free",
-        "subtitle": "Install the app and see all three pillars in action."
-      }
-    },
-    "whyUs": {
-      "meta": {
-        "title": "Why Connect Now — Connect Now",
-        "description": "Discover what sets Connect Now apart from Campus France, WhatsApp, and ChatGPT."
-      },
-      "hero": {
-        "eyebrow": "Our difference",
-        "title": "Not an institution. Not a WhatsApp group. Not a generic AI.",
-        "description": "Connect Now fills the gap no one covers: human, specialized, continuous support for international students in France."
-      },
-      "reasons": {
-        "0": {
-          "title": "Built by an international student, for international students",
-          "description": "This isn't a product designed \"for\" you from an office — it's built \"by\" someone who lived exactly what you're going through."
-        },
-        "1": {
-          "title": "Specialization vs generalization",
-          "description": "Nebula knows the nuances of French admin. ChatGPT doesn't. Campus France only covers pre-departure."
-        },
-        "2": {
-          "title": "Reliability vs noise",
-          "description": "WhatsApp groups are useful but unfiltered. Connect Now combines human connection with verified, actionable content."
-        },
-        "3": {
-          "title": "Continuous support",
-          "description": "From application to settling in — over 12 months. Not just a PDF guide before departure."
+      "terms": {
+        "meta": {
+          "title": "Terms of use",
+          "description": "The rules for using Connect Now: account, outings, code of conduct, \"Come or let us know\", reports."
         }
       },
-      "cta": {
-        "title": "Join the community",
-        "subtitle": "Thousands of students moving forward together — not alone."
-      }
-    },
-    "testimonials": {
-      "meta": {
-        "title": "Testimonials — Connect Now",
-        "description": "Real journeys, real voices: discover how Connect Now helps international students in France."
-      },
-      "hero": {
-        "eyebrow": "Testimonials",
-        "title": "They were in your shoes. They move forward with Connect Now.",
-        "description": "Aspirants, Newcomers, Established — every stage has its story."
-      },
-      "items": {
-        "aspirant": {
-          "quote": "I was waiting for my visa without knowing where to start. Connect Now gave me a clear checklist — I stopped panicking.",
-          "author": "Amara",
-          "origin": "Senegal",
-          "stage": "Aspirant"
-        },
-        "partant": {
-          "quote": "Three weeks before my flight, I still had housing and banking to sort out. The Departing timeline saved me from doing everything last minute.",
-          "author": "Fatou",
-          "origin": "Ivory Coast",
-          "stage": "Departing"
-        },
-        "nouveau": {
-          "quote": "CAF, prefecture, social security… I asked my questions at 11pm and got an answer from someone who'd been through the same struggle.",
-          "author": "Lin",
-          "origin": "China",
-          "stage": "Newcomer"
-        },
-        "etabli": {
-          "quote": "Today I help newcomers in the app. It's exactly the companion I wish I'd had when I arrived.",
-          "author": "Karim",
-          "origin": "Morocco",
-          "stage": "Established"
+      "mentions": {
+        "meta": {
+          "title": "Legal notice",
+          "description": "Publisher, hosting and credits for Connect Now."
         }
-      },
-      "cta": {
-        "title": "Write your own story",
-        "subtitle": "Download the app and start your journey today."
       }
     },
     "download": {
       "meta": {
-        "title": "Download Connect Now",
-        "description": "Download Connect Now for free on iOS and Android."
+        "title": "Download the app",
+        "description": "Get Connect Now for free on iPhone and Android. Tell us when you're free, we form the group and pick the time and place."
       },
       "hero": {
-        "eyebrow": "Download",
-        "title": "Your companion is ready.",
-        "description": "Connect Now is 100% free. Install the app, choose your stage, and move forward."
+        "title": "Your next outing starts here.",
+        "facts": "Free · iPhone and Android · 18 and over"
       },
-      "steps": {
-        "0": "Download the app from App Store or Google Play",
-        "1": "Create your profile in 2 minutes",
-        "2": "Select your stage — Aspirant, Departing, Newcomer, or Established",
-        "3": "Connect Now adapts your journey immediately"
+      "stepsTitle": "4 steps, 2 minutes",
+      "steps": [
+        "Download the app",
+        "Create your account",
+        "Say when you're free",
+        "Answer “I'm in”"
+      ],
+      "desktop": {
+        "title": "On a computer?",
+        "text": "Open connectnow.fr/download on your phone."
+      }
+    },
+    "safety": {
+      "meta": {
+        "title": "Safety",
+        "description": "In a group, in a public place, among adults with a verified phone. Everything Connect Now does so you can go out with peace of mind."
       },
-      "stepsTitle": "How it works"
+      "hero": {
+        "title": "Go out with peace of mind.",
+        "text": "In a group, in a public place, among adults."
+      },
+      "phases": {
+        "before": {
+          "title": "Before",
+          "items": [
+            "18 and over",
+            "Verified phone number",
+            "No name or photo before you say yes",
+            "“Women only” option",
+            "Blocking, without them knowing"
+          ]
+        },
+        "during": {
+          "title": "During",
+          "items": [
+            "A public place, picked by the app",
+            "Never one-on-one",
+            "One chat only: the group's",
+            "The key of the day to recognise each other",
+            "Leave whenever you want"
+          ]
+        },
+        "after": {
+          "title": "After",
+          "items": [
+            "The chat disappears after 24 h",
+            "Report in one tap",
+            "Come or let us know"
+          ]
+        }
+      },
+      "hidden": {
+        "title": "What others never see",
+        "items": [
+          "Your email",
+          "Your number",
+          "Your date of birth",
+          "Your location"
+        ],
+        "visible": "Your group sees your first name and photo, once you've said “I'm in”."
+      },
+      "rules": {
+        "title": "6 rules, accepted by everyone",
+        "items": [
+          "Respect",
+          "Come or let us know",
+          "Public places",
+          "No pushy flirting",
+          "Privacy",
+          "Report what's wrong"
+        ]
+      },
+      "tips": {
+        "title": "Our tips",
+        "items": [
+          "Tell someone close where you're going.",
+          "Come and leave on your own.",
+          "Keep your phone charged.",
+          "If something feels off, leave."
+        ],
+        "honest": "We don't verify everyone's identity. That's why everything happens in a group, in a public place."
+      },
+      "problem": {
+        "title": "A problem?",
+        "numbers": [
+          [
+            "17",
+            "Police"
+          ],
+          [
+            "112",
+            "Emergency"
+          ],
+          [
+            "114",
+            "By text"
+          ]
+        ],
+        "later": "Afterwards, report the person in the app or write to us at"
+      }
+    },
+    "help": {
+      "meta": {
+        "title": "Help and FAQ",
+        "description": "Requests, groups, places, no-shows, account and data: all the answers about Connect Now, the app for small-group outings with zero planning."
+      },
+      "hero": {
+        "title": "A question?",
+        "text": "The answer is probably here. If not, write to us at"
+      },
+      "groups": {
+        "start": {
+          "title": "Getting started",
+          "items": [
+            [
+              "Does it cost anything?",
+              "No, Connect Now is free."
+            ],
+            [
+              "Who can sign up?",
+              "Anyone aged 18 and over. Your date of birth can't be changed once entered."
+            ],
+            [
+              "Why verify my phone number?",
+              "So everyone in the group is real. We ask at your first request, and nobody else sees it."
+            ],
+            [
+              "Does it work in my city?",
+              "The app is available everywhere. Groups form faster in the Paris area, where we're starting. Elsewhere, start an outing with two friends: people nearby can join you."
+            ]
+          ]
+        },
+        "outings": {
+          "title": "Outings",
+          "items": [
+            [
+              "How do I say I'm free?",
+              "Pick one or more days in the next 14, and a window of at least 2 hours starting more than 24 hours from now. Add a mood if you like."
+            ],
+            [
+              "When will I know if I have a group?",
+              "At least 24 hours before. Group found or not, you'll know in time."
+            ],
+            [
+              "Who picks the time and place?",
+              "The app. It sets the time within your window and picks a public, open, well-rated place near the middle of the group. Nothing to vote on. No outing starts between 10 pm and 5 am."
+            ],
+            [
+              "Can I have several outings?",
+              "Yes. One request gives one outing, and two accepted outings never overlap."
+            ],
+            [
+              "No group was found. Now what?",
+              "Try again with other days, or start an outing with your friends."
+            ],
+            [
+              "How do I start an outing with my friends?",
+              "Pick a time and share the link. Once you're 3, we find the place and the chat opens. People nearby can join you too."
+            ]
+          ]
+        },
+        "group": {
+          "title": "Your group",
+          "items": [
+            [
+              "How many people?",
+              "3 to 6. Never one-on-one: if fewer than 3 confirmed people remain, the outing is cancelled."
+            ],
+            [
+              "What do I see before saying yes?",
+              "The place, time, group size and age range. First names and the chat open when you answer \"I'm in\"."
+            ],
+            [
+              "What's today's key?",
+              "A silly phrase, the same for the whole group. Say it when you arrive to recognise each other."
+            ],
+            [
+              "I can't make it anymore.",
+              "Tap \"I can't make it\" in the app: your seat is freed. Two no-shows without notice pause your account for two weeks."
+            ],
+            [
+              "Someone behaved badly.",
+              "Report them in the app (tap their face or use the menu) and block them if you want. They'll never be in your group again."
+            ]
+          ]
+        },
+        "account": {
+          "title": "Account and data",
+          "items": [
+            [
+              "Who sees my information?",
+              "Your group sees your first name and photo once you've said \"I'm in\". Your email, phone number, date of birth and location are never visible."
+            ],
+            [
+              "How long are messages kept?",
+              "The chat is deleted 24 hours after the outing."
+            ],
+            [
+              "How do I delete my account?",
+              "In the app: Profile, Settings, then \"Delete my account\" at the very bottom. Details are on the Delete my account page."
+            ],
+            [
+              "How do I exercise my data rights?",
+              "Write to hello@connectnow.fr. Everything is explained in the privacy policy."
+            ]
+          ]
+        }
+      },
+      "contact": {
+        "title": "Not found?",
+        "text": "We'll answer by email.",
+        "emergency": "Emergency during an outing: call 17 or 112."
+      },
+      "deleteLink": "See how to delete my account"
+    },
+    "deleteAccount": {
+      "meta": {
+        "title": "Delete my account",
+        "description": "How to delete your Connect Now account from the app or by email, and which data is erased."
+      },
+      "hero": {
+        "title": "Delete your account",
+        "text": "Any time, in the app. It's immediate and permanent."
+      },
+      "stepsTitle": "The path in the app",
+      "steps": [
+        "Profile",
+        "Settings",
+        "Delete my account",
+        "Confirm"
+      ],
+      "erased": {
+        "title": "Erased",
+        "items": [
+          "Your profile and photo",
+          "Your email and login",
+          "Your requests and invites",
+          "Your messages",
+          "Your blocks",
+          "Your upcoming outings, the group is told"
+        ]
+      },
+      "kept": {
+        "title": "Kept",
+        "items": [
+          "Reports sent to the team, to protect others",
+          "A pause or suspension in progress, tied to an encrypted fingerprint of your number (never the number itself). A pause is erased when it ends."
+        ]
+      },
+      "noApp": {
+        "title": "Can't access the app?",
+        "text": "Write to us from your account's email. We'll confirm the deletion within one month at most.",
+        "button": "Write to the team"
+      },
+      "mailSubject": "Delete my account"
     },
     "about": {
       "meta": {
-        "title": "About — Connect Now",
-        "description": "Our mission, values, and vision for international student integration in France."
+        "title": "About",
+        "description": "Connect Now exists so that no wish to go out goes unanswered. Our story, our mission and the rules we hold ourselves to."
       },
       "hero": {
-        "eyebrow": "About",
-        "title": "The local friend you wish you had from day one.",
-        "description": "Connect Now was born from a simple observation: no one should navigate integration in France alone."
+        "title": "All it takes is being free.",
+        "text": "Wanting to go out is easy. Finding who with is much harder."
+      },
+      "story": [
+        [
+          "2023",
+          "Connect helps international students find their feet in France."
+        ],
+        [
+          "2026",
+          "Connect becomes Connect Now, for anyone 18 and over who wants to go out."
+        ]
+      ],
+      "answer": {
+        "before": "Picking the people, the place, the time, chasing replies…",
+        "after": "We handle it. You just show up."
       },
       "mission": {
-        "title": "Our mission",
-        "description": "Guide, connect, and empower every international student — from before arrival until fully settled in."
+        "label": "Our mission",
+        "text": "No wish to go out left unanswered."
       },
       "vision": {
-        "title": "Our vision",
-        "description": "Make every international student succeed in their integration — not by luck, but because they had the right tools and people around them."
+        "label": "Our vision",
+        "text": "A world where being free is enough not to be alone."
       },
       "values": {
-        "title": "Our values",
-        "items": {
-          "0": { "title": "Authenticity", "description": "We speak truth. We've lived what we solve." },
-          "1": { "title": "Empowerment", "description": "We make students autonomous, not dependent." },
-          "2": { "title": "Radical inclusion", "description": "Regardless of origin, city, or budget." },
-          "3": { "title": "Reliability", "description": "Every piece of content is verified, clear, and actionable." },
-          "4": { "title": "Community", "description": "A peer's greatest value is their lived experience." }
-        }
+        "title": "What we hold ourselves to",
+        "items": [
+          [
+            "Simple, for everyone",
+            "One question: when are you free?"
+          ],
+          [
+            "Safety first",
+            "In a group, in a public place, among adults."
+          ],
+          [
+            "Everyone starts equal",
+            "You accept an outing, not a person."
+          ],
+          [
+            "Come or let us know",
+            "Other people's time matters as much as yours."
+          ],
+          [
+            "The real world first",
+            "The only number we track: outings that actually happened."
+          ]
+        ]
       },
-      "cta": {
-        "title": "Be part of the journey",
-        "subtitle": "Join Connect Now and move forward with your community."
+      "not": {
+        "title": "What we're not",
+        "items": [
+          "A dating app",
+          "An events calendar",
+          "A social network"
+        ],
+        "is": "Just outings."
+      },
+      "company": {
+        "text": "Designed and published in France by Datkom Informatics."
       }
     },
-    "universities": {
+    "press": {
       "meta": {
-        "title": "Universities & institutions — Connect Now",
-        "description": "The platform built for international relations offices: track, support, and measure your international students' integration."
+        "title": "Press",
+        "description": "Connect Now press room: the app that forms a small group and picks the time and place. Fact sheet, ready-to-use copy, logos and contact."
       },
       "hero": {
-        "eyebrow": "Universities & institutions",
-        "title": "Your international students deserve a welcome that matches your ambition.",
-        "description": "Connect Now structures what was informal — and makes integration measurable."
+        "title": "Not a date. Just an outing.",
+        "text": "Everything you need to write about Connect Now."
       },
-      "problem": {
-        "eyebrow": "The reality",
-        "title": "Informal integration doesn't scale.",
-        "description": "Your IR teams juggle emails, WhatsApp, and spreadsheets — with no visibility on your international students' real progress.",
-        "items": {
-          "0": {
-            "title": "No post-arrival visibility",
-            "description": "Once enrolled, you don't know if they've validated their residence permit, obtained CAF housing aid, or found housing."
-          },
-          "1": {
-            "title": "Disproportionate support load",
-            "description": "The same questions keep coming back — CAF, social security, prefecture — exhausting your welcome teams."
-          },
-          "2": {
-            "title": "Unmeasurable integration",
-            "description": "You can't manage what you don't measure. Informal pathways produce no actionable data."
-          }
-        }
-      },
-      "platform": {
-        "eyebrow": "The platform",
-        "title": "A dashboard built for international relations",
-        "description": "Connect Now for institutions: the tools to track, support, and better integrate your international students.",
-        "items": {
-          "0": {
-            "title": "Journey tracking",
-            "description": "See where each student stands in their integration — from aspiration to settling in — in real time."
-          },
-          "1": {
-            "title": "Alerts & friction points",
-            "description": "Identify students stuck on a critical step before it impacts their studies or stay."
-          },
-          "2": {
-            "title": "Institutional content",
-            "description": "Share your welcome resources directly in the app — at the right moment, in the right context."
-          },
-          "3": {
-            "title": "Integration indicators",
-            "description": "Clear metrics to drive your welcome policy and justify your investments."
-          }
-        }
-      },
-      "benefits": {
-        "eyebrow": "Impact",
-        "title": "An ecosystem, not just another tool",
-        "items": {
-          "0": {
-            "title": "Two-sided network effect",
-            "description": "The mobile app drives student adoption. The web platform gives you visibility. Both reinforce each other."
-          },
-          "1": {
-            "title": "Reduced IR workload",
-            "description": "Nebula answers recurring questions 24/7 — your teams focus on complex cases."
-          },
-          "2": {
-            "title": "Stronger welcome image",
-            "description": "Offer your international students concrete support — not just a PDF booklet."
-          }
-        }
-      },
-      "process": {
-        "eyebrow": "Partnership",
-        "title": "How to become a partner",
-        "steps": {
-          "0": "Initial contact and scoping of your welcome needs",
-          "1": "Configuration of your institutional workspace",
-          "2": "Rollout to your international students",
-          "3": "Monitoring, metrics, and continuous improvement"
-        }
-      },
-      "cta": {
-        "title": "Become a Connect Now partner",
-        "subtitle": "Let's discuss supporting your international students.",
-        "button": "Contact us"
-      }
+      "facts": [
+        [
+          "What it is",
+          "An app to go out in a small group, with nothing to organise"
+        ],
+        [
+          "For",
+          "Anyone 18 and over"
+        ],
+        [
+          "Launch",
+          "Thursday 4 February 2027, Paris"
+        ],
+        [
+          "Price",
+          "Free"
+        ],
+        [
+          "Where",
+          "iPhone and Android, FR and EN"
+        ]
+      ],
+      "pitchTitle": "In one sentence",
+      "pitch": "You say when you're free, Connect Now forms a group of 3 to 6 people near you, picks the time and a public place, and lets you know.",
+      "textsTitle": "Ready-to-use texts",
+      "texts": [
+        [
+          "Short",
+          "Connect Now is an app to go out with nothing to organise. You say when you're free; the app forms a small group of people available at the same time nearby, picks the time and a public place, and lets everyone know."
+        ],
+        [
+          "Long",
+          "Wanting to go out is easy; finding who with is much harder. Connect Now removes everything that gets in the way: picking the people, the place, the time, chasing replies. You share your availability and, if you like, one of twelve moods (coffee, bowling, karaoke, museum…). The app brings together 3 to 6 people free at the same time a few kilometres away, picks a public place open at that time, and everyone answers “I'm in” or “Not this time”. Before saying yes, you see no name and no photo: you accept an outing, not a person. It isn't a dating app: no swiping, no private messages, and the group chat disappears 24 hours after the outing. Connect Now is free, for people 18 and over, on iPhone and Android."
+        ]
+      ],
+      "copy": "Copy",
+      "copied": "Copied",
+      "angleTitle": "Story angles",
+      "angles": [
+        "Not a dating app",
+        "Loneliness in the city",
+        "An app that wants you to close it"
+      ],
+      "kitTitle": "Logos",
+      "kit": [
+        [
+          "Logo",
+          "SVG",
+          "/brand/logo.svg"
+        ],
+        [
+          "App icon",
+          "PNG",
+          "/brand/connect-now-icon.png"
+        ]
+      ],
+      "kitNote": "Use as is, without distortion or colour changes.",
+      "contactTitle": "Press contact",
+      "contactText": "Interviews, screenshots, pre-launch testing: we reply within 24 h.",
+      "mailSubject": "Press"
     },
-    "legal": {
-      "lastUpdated": "Last updated: June 2025",
-      "mentions": {
-        "meta": { "title": "Legal notice — Connect Now", "description": "Legal notice for the Connect Now website." },
-        "title": "Legal notice",
-        "sections": {
-          "0": { "title": "Site publisher", "paragraphs": { "0": "Connect Now — International student integration platform in France.", "1": "Contact: contact@connectnow.fr" } },
-          "1": { "title": "Hosting", "paragraphs": { "0": "This site is hosted by Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA." } },
-          "2": { "title": "Intellectual property", "paragraphs": { "0": "All content on this site (text, visuals, logo) is the property of Connect Now. Any reproduction without authorization is prohibited." } }
-        }
-      },
-      "privacy": {
-        "meta": { "title": "Privacy policy — Connect Now", "description": "Connect Now privacy policy." }
-      },
-      "terms": {
-        "meta": { "title": "Terms of use — Connect Now", "description": "Connect Now terms of use." }
-      }
-    },
-    "support": {
+    "cities": {
       "meta": {
-        "title": "Support — Connect Now",
-        "description": "Need help? Contact the Connect Now team."
+        "title": "Coming to your city",
+        "description": "Connect Now starts in Paris. Elsewhere, the app already works with your friends. Tell us your city: the next one will be where most of you are asking."
       },
       "hero": {
-        "eyebrow": "Support",
-        "title": "We're here to help",
-        "description": "Questions about the app, your journey, or your data? Write to us — we'll get back to you as soon as possible."
+        "title": "Coming to your city.",
+        "text": "Tell us where you are. The most requested city opens first."
       },
-      "channels": {
-        "general": {
-          "title": "General support",
-          "description": "For any questions about using the app or website.",
-          "email": "support@connectnow.fr"
-        },
-        "privacy": {
-          "title": "Personal data",
-          "description": "To exercise your GDPR rights or ask privacy-related questions.",
-          "email": "privacy@connectnow.fr"
-        },
-        "institutional": {
-          "title": "Partnerships & universities",
-          "description": "For institutional requests and partnerships.",
-          "email": "contact@connectnow.fr"
-        }
+      "now": {
+        "label": "Open at launch",
+        "city": "Paris",
+        "text": "Paris and the inner suburbs."
       },
-      "faq": {
-        "title": "Frequently asked questions",
-        "items": {
-          "0": {
-            "question": "Is the app free?",
-            "answer": "Yes, Connect Now is 100% free for students. No in-app purchases."
-          },
-          "1": {
-            "question": "How do I contact support?",
-            "answer": "Send an email to support@connectnow.fr describing your request. Include your stage (Aspirant, Partant, etc.) if relevant."
-          },
-          "2": {
-            "question": "How do I exercise my data rights?",
-            "answerPrefix": "Write to privacy@connectnow.fr. See also our",
-            "privacyLink": "privacy policy",
-            "answerSuffix": " for details on your rights."
-          }
-        }
+      "why": {
+        "title": "Why one city at a time?",
+        "spread": [
+          "1,000 members",
+          "spread across France",
+          "0 outings"
+        ],
+        "dense": [
+          "50 members",
+          "in the same neighbourhood",
+          "outings every week"
+        ]
+      },
+      "next": {
+        "cities": [
+          "Lyon",
+          "Lille",
+          "Bordeaux",
+          "Marseille",
+          "Toulouse",
+          "Nantes",
+          "Strasbourg",
+          "Montpellier",
+          "Rennes",
+          "Nice",
+          "Grenoble",
+          "Brussels",
+          "Geneva",
+          "Montreal"
+        ]
+      },
+      "meanwhile": {
+        "title": "Meanwhile, it already works",
+        "items": [
+          "Start an outing with your friends: at 3, you're on.",
+          "Keep making requests: each one counts.",
+          "Spread the word: the more of you, the faster it works."
+        ]
+      },
+      "form": {
+        "label": "Your city",
+        "placeholder": "e.g. Lyon",
+        "button": "I want Connect Now here",
+        "subject": "Connect Now in {city}",
+        "body": "Hello, I'd love Connect Now to come to {city}."
       }
     }
-  },
-  "footer": {
-    "tagline": "We can, Together",
-    "legal": "Legal notice",
-    "privacy": "Privacy policy",
-    "terms": "Terms of use",
-    "support": "Support",
-    "copyright": "© {year} Connect Now. All rights reserved."
   }
 }

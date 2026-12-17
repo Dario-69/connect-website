@@ -1,93 +1,122 @@
 {
-  "title": "Privacy Policy",
-  "lastUpdated": "Last updated: May 2023",
+  "title": "Privacy policy",
+  "lastUpdated": "Last updated: December 17, 2026",
+  "intro": "Connect Now forms small groups to go out. For that we need a few pieces of data, and nothing else. Here is which ones, why, who sees them and how long we keep them.",
   "sections": [
     {
-      "title": "Data controller",
+      "title": "In short",
+      "paragraphs": [],
+      "items": [
+        "We collect only what we need to form groups and go out safely.",
+        "Other members never see your email, phone number, date of birth or location.",
+        "No ads. Your data is never sold.",
+        "You can delete your account whenever you want, right in the app."
+      ]
+    },
+    {
+      "title": "Who is responsible",
       "paragraphs": [
-        "The data controller is the startup-in-formation DATKOM-INFORMATICS, represented by OCCANSEY Komlan Marcel Darius.",
-        "For any questions regarding personal data protection, you may contact our legal team at privacy@connectnow.fr."
+        "Connect Now is published by Datkom Informatics, represented by Komlan Marcel Darius Occansey, the controller of your data.",
+        "For any question about your data: hello@connectnow.fr"
       ]
     },
     {
-      "title": "Purposes of personal data processing",
-      "paragraphs": ["Personal data is collected and processed for the following purposes:"],
+      "title": "The data we process",
+      "paragraphs": [],
       "items": [
-        "Providing information to international students about studying and living in France;",
-        "Improving the user experience of the application;",
-        "Conducting statistical analyses."
+        "Your account: your email address (or your Google account), first name, date of birth, gender, your photo if you add one, your interests and languages if you fill them in, and the app language.",
+        "Your phone number, verified with a code sent by text before your first request.",
+        "Your requests: the days and time ranges when you're free, your area (location rounded to about 500 m and a 3 to 10 km radius), your mood, the \"Women only\" option and your time zone.",
+        "Your outings: invitations, replies, \"I'm here\", group chat messages, feedback after the outing and reported no-shows.",
+        "Safety: people you block, reports you make or that concern you, pauses and suspensions.",
+        "Technical data: your phone's notification token, app usage measurements and crash reports."
       ]
     },
     {
-      "title": "Categories of personal data collected and used",
-      "paragraphs": ["The personal data collected and used includes:"],
+      "title": "Why, and on what basis",
+      "paragraphs": [],
       "items": [
-        "Identification information: name, email address, phone number;",
-        "Location information: country of origin, city of residence in France, city of study in France;",
-        "Study information: field of study, level of study, educational institution."
+        "Running Connect Now (forming groups, picking the time and place, the chat, reminders): necessary for the service you ask for, under our terms of use.",
+        "Protecting members (checking age and phone number, handling reports, applying the \"Come or let us know\" rule, keeping a blocked person out of your group): our legitimate interest in keeping outings safe.",
+        "Understanding how the app is used and fixing bugs: our legitimate interest. You can object by writing to hello@connectnow.fr.",
+        "Notifications: only with your consent, given to your phone. You can turn them off at any time.",
+        "Your location: asked only when you choose your area, never when the app opens."
       ]
     },
     {
-      "title": "Recipients of personal data",
-      "paragraphs": ["Personal data may be transmitted to the following recipients:"],
+      "title": "What other members see",
+      "paragraphs": [
+        "Before you tap \"I'm in\", the invitation shows the place, time, group size and age range. No names, no photos, either way.",
+        "Once you've said \"I'm in\", the confirmed members of your outing see your first name, your photo and your messages in the group chat.",
+        "No one ever sees your email, phone number, date of birth or location. A person reported as a no-show doesn't know who reported them, and a person you block is not told."
+      ]
+    },
+    {
+      "title": "How long we keep it",
+      "paragraphs": [],
       "items": [
-        "Company staff responsible for managing the application;",
-        "Public authorities solely to comply with legal obligations;",
-        "Where applicable, relevant courts, police or gendarmerie authorities in case of theft or judicial requisition, emergency services;",
-        "Authorized personnel of company partners involved in improving the application."
+        "Your account: as long as it exists. It is erased when you delete it.",
+        "Your location: erased as soon as your outing is confirmed, you withdraw your request, or your last availability has passed.",
+        "Chat messages: erased 24 hours after the outing ends.",
+        "Reported no-shows: erased when the chat closes. Only the no-show count remains, reset after a pause.",
+        "Reports: kept, with a copy of the reported message, to protect members, even after an account is deleted.",
+        "An ongoing pause or suspension: if you delete your account, it stays linked to an encrypted fingerprint of your number (SHA-256), never to the number itself. A finished pause is erased.",
+        "Statistics: counted per week, without identifying anyone."
+      ]
+    },
+    {
+      "title": "Our providers",
+      "paragraphs": [
+        "They process your data on our behalf, only for the following:"
+      ],
+      "items": [
+        "Google Firebase: sign-in, database, photo storage, servers, notifications, usage measurements and crash reports.",
+        "Google Maps Platform: finding an open public place near the middle of the group. Google receives an area, not your identity.",
+        "OpenFreeMap: showing the map. Its servers see the area displayed (rounded to 500 m) and your phone's network address.",
+        "Google, if you sign in with your Google account.",
+        "Vercel: hosting this website."
       ],
       "paragraphsAfter": [
-        "Your personal data is not shared, exchanged, sold, or rented to anyone other than those mentioned above."
+        "We don't sell or rent your data, and we don't run ads."
       ]
     },
     {
-      "title": "Transfers of personal data to third countries",
+      "title": "Transfers outside the European Union",
       "paragraphs": [
-        "DATKOM-INFORMATICS does not intend to transfer your personal data outside the European Union as part of the processing for which it is responsible.",
-        "Should DATKOM-INFORMATICS need to do so, you would be informed of the measures taken to control such transfer and ensure the confidentiality of your personal data."
+        "Some Google servers, including those that run the app's functions, are in the United States. These transfers are covered by the EU–US Data Privacy Framework, which Google has joined, and by the European Commission's standard contractual clauses."
       ]
     },
     {
-      "title": "Data retention period",
+      "title": "Your rights",
       "paragraphs": [
-        "We retain users' personal data for as long as necessary to provide the requested services, unless a longer retention period is required by law or to comply with a legal obligation."
+        "You can access your data, correct it, have it erased, restrict its use, object to some processing, get it back in a readable format, and give instructions about it after your death.",
+        "Your first name and photo can be changed in the app. Your date of birth and gender can't be changed in the app: write to us.",
+        "To delete your account: Profile, then Settings, then \"Delete my account\". Everything is explained on the Delete my account page.",
+        "To exercise a right: hello@connectnow.fr. We reply within a month. You can also contact the French data protection authority, the CNIL: www.cnil.fr"
       ]
     },
     {
-      "title": "Changes to this privacy policy",
+      "title": "Minimum age",
       "paragraphs": [
-        "We reserve the right to modify this privacy policy at any time. Users will be informed of changes through our mobile application or by other appropriate means.",
-        "If you have any questions or concerns about this privacy policy, please contact us at support@connectnow.fr."
+        "Connect Now is for people aged 18 and over. If we learn that an account belongs to a minor, it is deleted."
       ]
     },
     {
-      "title": "Rights of data subjects",
-      "paragraphs": ["You have the following rights regarding your personal data:"],
-      "items": [
-        "The right to access your personal data and obtain a copy;",
-        "The right to request rectification of your personal data;",
-        "The right to request erasure of your personal data;",
-        "The right to object to the processing of your personal data;",
-        "The right to request restriction of processing of your personal data;",
-        "The right to data portability."
-      ],
-      "paragraphsAfter": [
-        "You may exercise the above rights by sending a simple request by email to privacy@connectnow.fr.",
-        "Regardless of the right invoked, you must prove your identity by any means and justify a legitimate reason when required by law (particularly in case of objection to processing).",
-        "To learn more about your rights, you may also visit the CNIL website at http://cnil.fr."
-      ]
-    },
-    {
-      "title": "Right to withdraw consent",
+      "title": "Keeping your data safe",
       "paragraphs": [
-        "If the processing of your personal data is based on your consent, you have the right to withdraw your consent at any time."
+        "Traffic between the app and our servers is encrypted. Each account can only be read by its owner and the moderation team. The chat is not end-to-end encrypted, so the team can check a reported message."
       ]
     },
     {
-      "title": "Security measures",
+      "title": "The connectnow.fr website",
       "paragraphs": [
-        "DATKOM-INFORMATICS and its subcontractors undertake to implement all technical and organizational measures to ensure the security of personal data processing and the confidentiality of your data, in accordance with the French Data Protection Act and the GDPR.",
-        "To this end, DATKOM-INFORMATICS takes appropriate precautions, given the nature of your data and the risks presented by its processing, to preserve data security and prevent it from being distorted, damaged, or accessed by unauthorized third parties."
+        "This website uses no ads and no audience measurement. It sets a single technical cookie to remember your language."
+      ]
+    },
+    {
+      "title": "Changes",
+      "paragraphs": [
+        "If this policy changes in an important way, we'll tell you in the app before the change applies."
       ]
     }
   ]

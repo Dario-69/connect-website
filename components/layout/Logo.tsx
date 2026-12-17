@@ -5,31 +5,21 @@ import { cn } from "@/lib/utils";
 
 type LogoProps = {
   className?: string;
-  iconClassName?: string;
   showWordmark?: boolean;
+  tone?: "dark" | "light";
 };
 
-export function Logo({
-  className,
-  iconClassName,
-  showWordmark = false,
-}: LogoProps) {
+export function Logo({ className, showWordmark = true, tone = "dark" }: LogoProps) {
   return (
-    <Link
-      href="/"
-      className={cn("inline-flex items-center gap-2.5", className)}
-      aria-label={SITE_NAME}
-    >
-      <Image
-        src={BRAND_ASSETS.logo}
-        alt=""
-        width={36}
-        height={36}
-        className={cn("h-9 w-9", iconClassName)}
-        priority
-      />
+    <Link href="/" className={cn("inline-flex items-center gap-2.5", className)} aria-label={SITE_NAME}>
+      <Image src={BRAND_ASSETS.logo} alt="" width={50} height={23} className="h-[22px] w-auto" priority />
       {showWordmark ? (
-        <span className="font-heading text-lg font-normal tracking-tight text-graphite">
+        <span
+          className={cn(
+            "font-heading text-[26px] leading-none tracking-[-0.01em]",
+            tone === "dark" ? "text-ink" : "text-white",
+          )}
+        >
           {SITE_NAME}
         </span>
       ) : null}

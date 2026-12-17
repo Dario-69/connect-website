@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "8RKB2459QX.com.datkominformatics.connect",
+        "appIDs": ["8RKB2459QX.com.datkominformatics.connect"],
+        "paths": ["/s/*"],
+        "components": [{ "/": "/s/*", "comment": "Liens de sortie : connectnow.fr/s/CODE" }]
+      }
+    ]
+  }
+}

@@ -1,209 +1,189 @@
-"use client";
-
 import Image from "next/image";
-import { motion } from "framer-motion";
-import { useTranslations } from "next-intl";
-import { BrandLogoBadge } from "@/components/brand/BrandLogoBadge";
-import { FadeInView } from "@/components/animations/FadeInView";
-import {
-  BrandBlob,
-  DecorativeRing,
-  DotGrid,
-} from "@/components/decorative/VisualDecor";
-import {
-  MissionIcon,
-  VALUE_ICONS,
-  VisionIcon,
-} from "@/components/icons/BrandIcons";
-import { PageHero } from "@/components/layout/PageHero";
-import { StoreButtons } from "@/components/ui/StoreButtons";
-import { fadeInUp, staggerContainer } from "@/lib/animations";
-import { cn } from "@/lib/utils";
+import { getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
+import { SplitWords } from "@/components/motion/SplitWords";
 
-const VALUE_KEYS = ["0", "1", "2", "3", "4"] as const;
+const VALUE_TONES = ["bg-yellow", "bg-blue", "bg-red", "bg-green", "bg-cream"];
+const YEAR_TONES = ["text-blue", "text-red"];
 
-const valueAccents = [
-  "border-violet/30 bg-violet/5 text-violet",
-  "border-violet-soft/40 bg-violet-soft/10 text-violet",
-  "border-violet/20 bg-violet/5 text-violet",
-  "border-graphite/15 bg-gray/40 text-graphite",
-  "border-violet/30 bg-violet/5 text-violet",
-];
-
-export function AboutPageContent() {
-  const t = useTranslations("pages.about");
-  const tCommon = useTranslations("common");
+/**
+ * À propos : un manifeste. Titre géant puis une large bande photo, l'histoire en deux années,
+ * la promesse en deux phrases, les valeurs qui s'empilent, et ce qu'on n'est pas, barré.
+ */
+export async function AboutPageContent({ locale }: { locale: string }) {
+  const t = await getTranslations({ locale, namespace: "pages.about" });
+  const tNav = await getTranslations({ locale, namespace: "nav" });
+  const values = t.raw("values.items") as [string, string][];
+  const story = t.raw("story") as [string, string][];
 
   return (
     <>
-      <PageHero
-        eyebrow={t("hero.eyebrow")}
-        title={t("hero.title")}
-        description={t("hero.description")}
-        variant="violet"
-      />
-
-      <section className="relative overflow-hidden border-t border-gray bg-graphite text-white">
-        <DotGrid variant="dark" />
-        <BrandBlob color="violet-soft" size="lg" className="-right-24 top-0 opacity-25" />
-        <div className="container-main relative grid items-center gap-10 py-16 lg:grid-cols-2 lg:py-20">
-          <FadeInView>
-            <p className="text-sm font-semibold uppercase tracking-widest text-violet-soft">
-              {tCommon("brand")}
-            </p>
-            <p className="mt-4 font-heading text-3xl font-bold leading-tight sm:text-4xl">
-              {tCommon("slogan")}
-            </p>
-            <p className="mt-4 max-w-md text-base leading-relaxed text-white/65">
-              {t("hero.description")}
-            </p>
-          </FadeInView>
-
-          <FadeInView delay={0.08}>
-            <div className="relative mx-auto w-full max-w-md">
-              <DecorativeRing
-                variant="dark"
-                className="absolute -left-6 -top-6 h-full w-full opacity-60"
-              />
-              <div className="relative overflow-hidden rounded-2xl border-2 border-white/15">
-                <Image
-                  src="/brand/togetherSlogan.jpg"
-                  alt=""
-                  width={640}
-                  height={360}
-                  className="h-auto w-full object-cover"
-                />
-              </div>
-              <BrandLogoBadge
-                size="md"
-                className="absolute -bottom-5 -right-5"
-              />
-            </div>
-          </FadeInView>
-        </div>
-      </section>
-
-      <section className="section-padding section-mesh relative overflow-hidden border-t border-gray">
-        <DotGrid variant="light" className="opacity-50" />
-        <div className="container-main relative">
-          <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
-            <FadeInView>
-              <article className="card-shine h-full rounded-2xl border border-gray bg-white p-8">
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl border-2 border-violet/30 bg-violet/10 text-violet">
-                  <MissionIcon className="h-7 w-7" />
-                </div>
-                <h2 className="mt-6 font-heading text-2xl font-bold text-graphite">
-                  {t("mission.title")}
-                </h2>
-                <p className="mt-4 text-lg leading-relaxed text-graphite/70">
-                  {t("mission.description")}
-                </p>
-              </article>
-            </FadeInView>
-
-            <FadeInView delay={0.08}>
-              <article className="card-shine relative h-full overflow-hidden rounded-2xl border-2 border-violet/30 bg-violet/5 p-8">
-                <BrandBlob
-                  color="violet-soft"
-                  size="sm"
-                  className="right-0 top-0 opacity-40"
-                />
-                <div className="relative">
-                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl border-2 border-violet bg-violet/15 text-violet">
-                    <VisionIcon className="h-7 w-7" />
-                  </div>
-                  <h2 className="mt-6 font-heading text-2xl font-bold text-graphite">
-                    {t("vision.title")}
-                  </h2>
-                  <p className="mt-4 text-lg leading-relaxed text-graphite/70">
-                    {t("vision.description")}
-                  </p>
-                </div>
-              </article>
-            </FadeInView>
-          </div>
-        </div>
-      </section>
-
-      <section className="section-padding relative overflow-hidden border-t border-gray">
-        <DotGrid variant="violet" className="opacity-35" />
-        <div className="container-main relative">
-          <FadeInView>
-            <h2 className="font-heading text-2xl font-bold text-graphite sm:text-3xl">
-              {t("values.title")}
-            </h2>
-          </FadeInView>
-
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {VALUE_KEYS.map((key, index) => {
-              const Icon = VALUE_ICONS[key];
-
-              return (
-                <motion.article
-                  key={key}
-                  className={cn(
-                    "card-shine rounded-2xl border p-6",
-                    index === 4 && "sm:col-span-2 lg:col-span-1",
-                  )}
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.35, delay: index * 0.06 }}
-                >
-                  <div
-                    className={cn(
-                      "flex h-12 w-12 items-center justify-center rounded-xl border-2",
-                      valueAccents[index],
-                    )}
-                  >
-                    <Icon className="h-5 w-5" />
-                  </div>
-                  <h3 className="mt-4 font-heading text-lg font-bold text-graphite">
-                    {t(`values.items.${key}.title`)}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-graphite/65">
-                    {t(`values.items.${key}.description`)}
-                  </p>
-                </motion.article>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      <section className="section-padding relative overflow-hidden border-t border-gray bg-violet/5">
-        <DotGrid variant="violet" className="opacity-40" />
-        <BrandBlob color="violet" size="md" className="-left-16 bottom-0 opacity-25" />
-        <div className="container-main relative">
-          <motion.div
-            className="mx-auto flex max-w-2xl flex-col items-center text-center"
-            variants={staggerContainer}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-80px" }}
+      {/* Manifeste + bande photo */}
+      <section className="bg-white pt-[calc(var(--section-padding-y)*0.8)]">
+        <div className="container-main max-lg:text-center">
+          <h1
+            data-anim="words"
+            className="display text-[clamp(4rem,12.5vw,13rem)] leading-[0.95] text-ink"
           >
-            <motion.div variants={fadeInUp} className="mb-6">
-              <BrandLogoBadge
-                size="sm"
-                className="border-violet/30"
-              />
-            </motion.div>
-            <motion.h2
-              variants={fadeInUp}
-              className="font-heading text-3xl font-bold leading-tight text-graphite sm:text-4xl"
+            <SplitWords text={t("hero.title")} />
+          </h1>
+          <p
+            data-anim="up"
+            data-delay="0.35"
+            className="mx-auto mt-10 max-w-xl text-2xl leading-snug text-ink lg:mx-0"
+          >
+            {t("hero.text")}
+          </p>
+        </div>
+        <div className="mt-20 px-[clamp(1rem,3vw,2.5rem)]">
+          <div
+            data-anim="image"
+            className="relative aspect-[4/5] overflow-hidden rounded-[2rem] sm:aspect-[21/9]"
+          >
+            <Image
+              src="/images/photos/picnic-laugh.jpg"
+              alt=""
+              fill
+              quality={90}
+              sizes="100vw"
+              className="object-cover object-[50%_35%]"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* L'histoire en deux années */}
+      <section className="bg-white py-[var(--section-padding-y)]">
+        <ol className="container-main grid gap-20 lg:grid-cols-2 lg:gap-24">
+          {story.map(([year, text], index) => (
+            <li key={year} className="max-lg:text-center">
+              <span
+                data-anim="words"
+                className={`display block text-[clamp(6rem,15vw,13rem)] leading-[0.9] ${YEAR_TONES[index % YEAR_TONES.length]}`}
+              >
+                <SplitWords text={year} />
+              </span>
+              <p
+                data-anim="up"
+                className="mx-auto mt-6 max-w-md text-2xl leading-snug text-ink lg:mx-0"
+              >
+                {text}
+              </p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* La promesse : ce qu'on enlève, puis ce qu'il reste */}
+      <section className="bg-blue py-[var(--section-padding-y)]">
+        <div className="container-main text-center">
+          <p
+            data-anim="up"
+            className="mx-auto max-w-4xl text-[clamp(1.5rem,3vw,2.5rem)] leading-snug text-ink/55 line-through decoration-ink decoration-[3px]"
+          >
+            {t("answer.before")}
+          </p>
+          <p
+            data-anim="words"
+            className="display mx-auto mt-10 max-w-5xl text-[clamp(3.25rem,8vw,7.5rem)] text-ink"
+          >
+            <SplitWords text={t("answer.after")} />
+          </p>
+        </div>
+      </section>
+
+      {/* Mission et vision */}
+      <section className="bg-yellow py-[var(--section-padding-y)]">
+        <div className="container-main space-y-24 text-center">
+          {(["mission", "vision"] as const).map((block) => (
+            <div key={block}>
+              <p data-anim="up" className="text-base font-medium text-ink/70">
+                {t(`${block}.label`)}
+              </p>
+              <p
+                data-anim="words"
+                className="display mx-auto mt-6 max-w-5xl text-[clamp(2.5rem,6vw,5.5rem)] text-ink"
+              >
+                <SplitWords text={t(`${block}.text`)} />
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Valeurs : cartes qui s'empilent au scroll */}
+      <section className="bg-white py-[var(--section-padding-y)]">
+        <div className="container-main">
+          <h2
+            data-anim="words"
+            className="display text-[clamp(3rem,7vw,6rem)] text-ink max-lg:text-center"
+          >
+            <SplitWords text={t("values.title")} />
+          </h2>
+          <ol className="mt-16 space-y-6">
+            {values.map(([title, text], index) => (
+              <li
+                key={title}
+                className={`sticky flex min-h-[260px] flex-col justify-center rounded-[2rem] p-10 sm:p-14 max-lg:text-center lg:flex-row lg:items-center lg:justify-between lg:gap-12 ${VALUE_TONES[index % VALUE_TONES.length]}`}
+                style={{ top: `calc(96px + ${index * 24}px)` }}
+              >
+                <h3 className="display text-[clamp(2.5rem,5vw,4.5rem)] text-ink">
+                  {title}
+                </h3>
+                <p className="mx-auto mt-4 max-w-sm text-xl leading-snug text-ink lg:mx-0 lg:mt-0 lg:text-right">
+                  {text}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* Ce qu'on n'est pas : barré */}
+      <section className="bg-cream py-[var(--section-padding-y)]">
+        <div className="container-main text-center">
+          <h2 data-anim="up" className="text-xl font-medium text-ink/60">
+            {t("not.title")}
+          </h2>
+          <ul data-anim="stagger" className="mt-10 space-y-2">
+            {(t.raw("not.items") as string[]).map((item) => (
+              <li
+                key={item}
+                className="display text-[clamp(2.75rem,8vw,7rem)] text-ink/30 line-through decoration-red decoration-[0.08em]"
+              >
+                {item}
+              </li>
+            ))}
+          </ul>
+          <p
+            data-anim="words"
+            className="display mt-10 text-[clamp(3.5rem,10vw,9rem)] text-ink"
+          >
+            <SplitWords text={t("not.is")} />
+          </p>
+        </div>
+      </section>
+
+      {/* Qui est derrière : une ligne */}
+      <section className="bg-white py-[calc(var(--section-padding-y)*0.7)]">
+        <div className="container-main flex flex-col items-center gap-8 text-center lg:flex-row lg:justify-between lg:text-left">
+          <p data-anim="up" className="text-xl text-ink">
+            {t("company.text")}
+          </p>
+          <div data-anim="up" className="flex flex-wrap justify-center gap-3">
+            <Link
+              href="/press"
+              className="inline-flex h-14 items-center rounded-full bg-ink px-8 font-medium text-white transition-colors hover:bg-yellow hover:text-ink"
             >
-              {t("cta.title")}
-            </motion.h2>
-            <motion.p
-              variants={fadeInUp}
-              className="mt-4 text-lg text-graphite/70"
+              {tNav("press")}
+            </Link>
+            <Link
+              href="/cities"
+              className="inline-flex h-14 items-center rounded-full bg-cream px-8 font-medium text-ink transition-colors hover:bg-yellow"
             >
-              {t("cta.subtitle")}
-            </motion.p>
-            <motion.div variants={fadeInUp} className="mt-10">
-              <StoreButtons />
-            </motion.div>
-          </motion.div>
+              {tNav("cities")}
+            </Link>
+          </div>
         </div>
       </section>
     </>

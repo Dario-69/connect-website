@@ -1,57 +1,74 @@
 import type { Metadata } from "next";
 import type { Locale } from "@/i18n/routing";
-import { BRAND_ASSETS, OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/site";
+import { APP_STORE_ID, SITE_NAME, SITE_URL } from "@/lib/site";
 
 type CreateMetadataOptions = {
   title: string;
   description: string;
   locale: Locale;
-  /** Path without locale prefix, e.g. `/parcours` */
+  /** Chemin sans préfixe de langue, ex. `/safety` */
   path?: string;
+  /** Titre complet, sans « · Connect Now » ajouté */
+  absoluteTitle?: boolean;
+  noIndex?: boolean;
 };
+
+export function localizedPath(locale: Locale, path = "") {
+  if (locale === "fr") return path || "/";
+  return `/en${path}`;
+}
 
 export function createMetadata({
   title,
   description,
   locale,
   path = "",
+  absoluteTitle = false,
+  noIndex = false,
 }: CreateMetadataOptions): Metadata {
-  const localizedPath = locale === "fr" ? path || "/" : `/en${path || ""}`;
-  const absoluteOgImage = `${SITE_URL}${BRAND_ASSETS.ogImage}`;
+  const url = localizedPath(locale, path);
+  const fullTitle = absoluteTitle ? title : `${title} · ${SITE_NAME}`;
+  // Image d'aperçu générée par app/[locale]/opengraph-image.tsx
+  const ogImage = {
+    url: locale === "fr" ? "/opengraph-image" : "/en/opengraph-image",
+    width: 1200,
+    height: 630,
+    alt: SITE_NAME,
+  };
 
   return {
     metadataBase: new URL(SITE_URL),
-    title,
+    title: { absolute: fullTitle },
     description,
+    applicationName: SITE_NAME,
+    alternates: {
+      canonical: url,
+      languages: {
+        fr: localizedPath("fr", path),
+        en: localizedPath("en", path),
+        "x-default": localizedPath("fr", path),
+      },
+    },
     openGraph: {
       type: "website",
       siteName: SITE_NAME,
-      title,
+      title: fullTitle,
       description,
-      url: localizedPath,
+      url,
       locale: locale === "fr" ? "fr_FR" : "en_US",
       alternateLocale: locale === "fr" ? ["en_US"] : ["fr_FR"],
-      images: [
-        {
-          url: absoluteOgImage,
-          width: OG_IMAGE.width,
-          height: OG_IMAGE.height,
-          alt: OG_IMAGE.alt,
-        },
-      ],
+      images: [ogImage],
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      title: fullTitle,
       description,
-      images: [absoluteOgImage],
+      images: [ogImage.url],
     },
-    alternates: {
-      canonical: localizedPath,
-      languages: {
-        fr: path || "/",
-        en: `/en${path}`,
-      },
-    },
+    // Bannière « Ouvrir dans l'App Store » sur iPhone
+    itunes: { appId: APP_STORE_ID },
+    robots: noIndex
+      ? { index: false, follow: true }
+      : { index: true, follow: true, "max-image-preview": "large" },
   };
 }

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Une sortie t’attend — Connect</title>
+<meta property="og:title" content="Une sortie t’attend sur Connect">
+<meta property="og:description" content="Quelqu’un lance une sortie près de chez toi. Viens compléter le groupe.">
+<style>
+  :root { --yellow: #FFC619; --ink: #111013; --soft: #5b5a5e; --line: #e7e5e0; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; color: var(--ink);
+    background: #fffdf7; padding: 24px;
+  }
+  main { width: 100%; max-width: 420px; text-align: center; }
+  .brand { font-weight: 800; letter-spacing: .02em; font-size: 20px; margin-bottom: 32px; }
+  .brand span { background: var(--yellow); padding: 2px 8px; border-radius: 8px; }
+  .over { color: var(--soft); font-size: 16px; margin: 0 0 8px; }
+  h1 { font-size: 36px; line-height: 1.1; margin: 0 0 12px; }
+  .sub { font-size: 17px; line-height: 1.5; margin: 0 0 28px; }
+  .code {
+    display: inline-block; font: 700 28px/1 ui-monospace, Menlo, monospace; letter-spacing: .12em;
+    border: 2px dashed var(--ink); border-radius: 14px; padding: 14px 20px; margin: 4px 0 8px;
+  }
+  .hint { color: var(--soft); font-size: 14px; line-height: 1.5; margin: 0 0 28px; }
+  .stores { display: flex; flex-direction: column; gap: 12px; }
+  .stores a {
+    display: block; padding: 16px; border-radius: 999px; font-weight: 700; font-size: 17px;
+    text-decoration: none; color: var(--ink); background: var(--yellow);
+  }
+  .stores a.secondary { background: transparent; border: 2px solid var(--ink); }
+  .stores a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand"><span>Connect</span></div>
+  <p class="over" id="over"></p>
+  <h1 id="title">Une sortie t’attend</h1>
+  <p class="sub" id="sub">Quelqu’un lance une sortie près de chez toi. Viens compléter le groupe.</p>
+  <div id="codeBlock" hidden>
+    <div class="code" id="code"></div>
+    <p class="hint" id="hint">Installe Connect, puis touche « J’ai un code » et tape ce code. Tu arrives directement sur la sortie.</p>
+  </div>
+  <div class="stores">
+    <a id="play" href="https://play.google.com/store/apps/details?id=com.datkominformatics.connect">Télécharger sur Google Play</a>
+    <a id="appStore" class="secondary" hidden>Télécharger sur l’App Store</a>
+  </div>
+</main>
+<script>
+  // Adresse de la page App Store, à remplir une fois l'app publiée.
+  const APP_STORE_URL = "";
+  const PREVIEW_URL = "https://us-central1-connect-694316.cloudfunctions.net/outingPreview";
+  const MIN_SIZE = 3;
+
+  const en = !navigator.language.toLowerCase().startsWith("fr");
+  const t = en ? {
+    title: "An outing is waiting for you",
+    sub: "Someone near you is starting an outing. Come and fill the group.",
+    hint: "Install Connect, then tap “I have a code” and type this code. You’ll land right on the outing.",
+    play: "Get it on Google Play", appStore: "Download on the App Store",
+    count: (n) => `${n} of ${MIN_SIZE}`, near: (a) => `Near ${a}`,
+    missing: (n) => n === 1 ? "1 more person needed." : `${n} more people needed.`,
+    enough: "They’re enough already — there’s still room.",
+    closed: "This outing isn’t taking anyone else. Plenty of others on Connect!",
+    notFound: "This link doesn’t lead to any outing.",
+    womenOnly: "Women only",
+  } : {
+    count: (n) => `${n} sur ${MIN_SIZE}`, near: (a) => `Près de ${a}`,
+    missing: (n) => n === 1 ? "Il manque 1 personne." : `Il manque ${n} personnes.`,
+    enough: "Ils sont déjà assez, il reste de la place.",
+    closed: "Cette sortie n’accepte plus personne. Il y en a plein d’autres sur Connect !",
+    notFound: "Ce lien ne mène à aucune sortie.",
+    womenOnly: "Entre femmes",
+  };
+  const MOODS = en ? {
+    coffee: "Coffee", meal: "Food", brunch: "Brunch", drink: "Drinks", walk: "A walk",
+    picnic: "A picnic", games: "Board games", bowling: "Bowling", billiards: "Pool",
+    karaoke: "Karaoke", cinema: "A movie", museum: "A museum",
+  } : {
+    coffee: "Un café", meal: "Manger", brunch: "Un brunch", drink: "Boire un verre", walk: "Marcher",
+    picnic: "Pique-nique", games: "Jeux de société", bowling: "Bowling", billiards: "Billard",
+    karaoke: "Karaoké", cinema: "Cinéma", museum: "Musée",
+  };
+
+  const $ = (id) => document.getElementById(id);
+  if (en) {
+    document.documentElement.lang = "en";
+    $("title").textContent = t.title; $("sub").textContent = t.sub;
+    $("hint").textContent = t.hint; $("play").textContent = t.play;
+    $("appStore").textContent = t.appStore;
+  }
+  if (APP_STORE_URL) { $("appStore").href = APP_STORE_URL; $("appStore").hidden = false; }
+
+  const raw = decodeURIComponent(location.pathname.split("/s/")[1] || "").toUpperCase();
+  const letters = raw.replace(/[^A-Z0-9]/g, "");
+  const code = /^[2-9A-HJKMNP-Z]{6}$/.test(letters) ? `${letters.slice(0, 3)}-${letters.slice(3)}` : null;
+
+  if (!code) {
+    $("sub").textContent = t.notFound;
+  } else {
+    $("code").textContent = code;
+    $("codeBlock").hidden = false;
+    fetch(`${PREVIEW_URL}?code=${encodeURIComponent(code)}`)
+      .then((response) => response.ok ? response.json() : Promise.reject(response.status))
+      .then((outing) => {
+        const when = new Intl.DateTimeFormat(en ? "en" : "fr", {
+          weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit",
+          timeZone: outing.timeZone,
+        }).format(new Date(outing.startsAt));
+        $("title").textContent = when.charAt(0).toUpperCase() + when.slice(1);
+        $("over").textContent = [
+          outing.mood && MOODS[outing.mood],
+          outing.areaLabel && t.near(outing.areaLabel),
+          outing.womenOnly && t.womenOnly,
+        ].filter(Boolean).join(" · ");
+        const missing = Math.max(0, outing.minSize - outing.count);
+        $("sub").textContent = !outing.isOpen ? t.closed
+          : `${t.count(outing.count)}. ${missing > 0 ? t.missing(missing) : t.enough}`;
+        if (!outing.isOpen) $("codeBlock").hidden = true;
+      })
+      .catch((status) => {
+        // Hors ligne ou serveur indisponible : le code suffit pour continuer.
+        if (status === 404) { $("sub").textContent = t.notFound; $("codeBlock").hidden = true; }
+      });
+  }
+</script>
+</body>
+</html>

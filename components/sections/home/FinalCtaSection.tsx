@@ -1,67 +1,55 @@
-"use client";
-
 import Image from "next/image";
-import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
-import { BrandLogoBadge } from "@/components/brand/BrandLogoBadge";
-import { BrandBlob, DotGrid } from "@/components/decorative/VisualDecor";
+import { SplitWords } from "@/components/motion/SplitWords";
 import { StoreButtons } from "@/components/ui/StoreButtons";
-import { fadeInUp, staggerContainer } from "@/lib/animations";
 
+/**
+ * Dernier appel : la photo en plein écran (avec une marge), le titre dans un aplat jaune
+ * et la chute « Il ne le sait pas encore. » en autocollant.
+ */
 export function FinalCtaSection() {
   const t = useTranslations("home.cta");
 
   return (
-    <section className="section-padding relative overflow-hidden border-t border-gray bg-violet/5">
-      <DotGrid variant="violet" className="opacity-40" />
-      <BrandBlob color="violet-soft" size="lg" className="-left-24 top-0 opacity-50" />
-      <BrandBlob color="violet" size="md" className="-right-16 bottom-0 opacity-30" />
-      <div className="container-main relative">
-        <motion.div
-          className="mx-auto grid max-w-4xl items-center gap-10 lg:grid-cols-[1fr_auto]"
-          variants={staggerContainer}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-80px" }}
-        >
-          <div className="text-center lg:text-left">
-            <motion.h2
-              variants={fadeInUp}
-              className="font-heading text-3xl font-bold leading-tight text-graphite sm:text-4xl lg:text-5xl"
+    <section className="bg-white p-[clamp(1rem,3vw,2.5rem)]">
+      <div className="relative flex min-h-[calc(100svh-72px-5rem)] items-center justify-center overflow-hidden rounded-[2rem] px-4 py-20">
+        <div data-anim="parallax" className="absolute inset-0">
+          <Image
+            quality={90}
+            src="/images/photos/picnic-laugh.jpg"
+            alt=""
+            fill
+            sizes="100vw"
+            className="object-cover"
+          />
+        </div>
+        <div className="relative w-full max-w-3xl">
+          <div className="rounded-[2rem] bg-yellow px-8 py-14 text-center sm:px-14">
+            <h2
+              data-anim="words"
+              className="display text-[clamp(3rem,7vw,6rem)] text-ink"
             >
-              {t("title")}
-            </motion.h2>
-            <motion.p
-              variants={fadeInUp}
-              className="mt-4 text-lg text-graphite/70"
-            >
-              {t("subtitle")}
-            </motion.p>
-            <motion.div variants={fadeInUp} className="mt-10 flex justify-center lg:justify-start">
-              <StoreButtons />
-            </motion.div>
-          </div>
-
-          <motion.div
-            variants={fadeInUp}
-            className="relative mx-auto w-full max-w-[280px] lg:mx-0"
-          >
-            <div className="overflow-hidden rounded-2xl border-2 border-violet/20">
-              <Image
-                src="/brand/togetherSlogan.jpg"
-                alt=""
-                width={560}
-                height={320}
-                className="h-auto w-full object-cover"
-                priority={false}
+              <SplitWords text={t("title")} />
+            </h2>
+            <p data-anim="up" className="mt-6 text-xl text-ink">
+              {t("text")}
+            </p>
+            <div data-anim="up" data-delay="0.15" className="mt-10">
+              <StoreButtons
+                tone="onYellow"
+                className="justify-center lg:justify-center"
               />
             </div>
-            <BrandLogoBadge
-              size="sm"
-              className="absolute -bottom-4 -right-4"
-            />
-          </motion.div>
-        </motion.div>
+          </div>
+          {/* La chute, en autocollant : inclinaison sur l'enfant, GSAP anime le parent */}
+          <div className="absolute -top-6 right-4 sm:-right-6">
+            <div data-anim="up" data-delay="0.5">
+              <p className="display rotate-6 rounded-2xl bg-white px-5 py-3 text-2xl text-ink shadow-lg sm:text-3xl">
+                {t("subtitle")}
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

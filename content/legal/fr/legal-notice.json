@@ -1,0 +1,53 @@
+{
+  "title": "Mentions légales",
+  "lastUpdated": "Dernière mise à jour : 17 décembre 2026",
+  "sections": [
+    {
+      "title": "Éditeur",
+      "paragraphs": [
+        "L'app Connect Now et le site connectnow.fr sont édités par Datkom Informatics, représentée par Komlan Marcel Darius Occansey.",
+        "Forme juridique, adresse du siège et numéro SIREN : à compléter avant la mise en ligne.",
+        "Contact : hello@connectnow.fr"
+      ]
+    },
+    {
+      "title": "Directeur de la publication",
+      "paragraphs": [
+        "Komlan Marcel Darius Occansey."
+      ]
+    },
+    {
+      "title": "Hébergement",
+      "paragraphs": [],
+      "items": [
+        "Le site : Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis.",
+        "Les données de l'app : Google Cloud (Firebase), Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irlande."
+      ]
+    },
+    {
+      "title": "Propriété intellectuelle",
+      "paragraphs": [
+        "Le nom Connect Now, le logo, les textes et le design de ce site appartiennent à Datkom Informatics. Toute reproduction sans autorisation est interdite."
+      ]
+    },
+    {
+      "title": "Crédits",
+      "paragraphs": [],
+      "items": [
+        "Photos : Unsplash, sous licence Unsplash.",
+        "Carte de l'app : données OpenStreetMap, servies par OpenFreeMap.",
+        "Icônes de l'app : Solar, par 480 Design, sous licence CC BY 4.0."
+      ]
+    },
+    {
+      "title": "Données personnelles",
+      "paragraphs": [
+        "Tout ce qui concerne tes données est expliqué dans notre politique de confidentialité."
+      ],
+      "link": {
+        "href": "/privacy",
+        "label": "Lire la politique de confidentialité"
+      }
+    }
+  ]
+}

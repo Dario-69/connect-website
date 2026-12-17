@@ -10,18 +10,9 @@ export function LocaleSwitcher({ className }: { className?: string }) {
   const router = useRouter();
   const pathname = usePathname();
 
-  const switchLocale = (nextLocale: Locale) => {
-    if (nextLocale === locale) return;
-    router.replace(pathname, { locale: nextLocale });
-  };
-
   return (
     <div
-      className={cn(
-        "inline-flex items-center rounded-full border border-gray bg-white p-1",
-        className?.includes("w-full") && "flex w-full",
-        className,
-      )}
+      className={cn("inline-flex items-center rounded-full border border-line bg-white p-1", className)}
       role="group"
       aria-label="Language"
     >
@@ -29,16 +20,14 @@ export function LocaleSwitcher({ className }: { className?: string }) {
         <button
           key={loc}
           type="button"
-          onClick={() => switchLocale(loc)}
+          onClick={() => loc !== locale && router.replace(pathname, { locale: loc })}
           className={cn(
-            "rounded-full px-3 py-1 text-xs font-medium uppercase tracking-wide transition-colors",
-            locale === loc
-              ? "bg-violet text-white"
-              : "text-graphite/60 hover:text-graphite",
+            "flex-1 rounded-full px-3 py-1 text-xs font-medium uppercase tracking-wide transition-colors",
+            locale === loc ? "bg-ink text-white" : "text-ink/60 hover:text-ink",
           )}
           aria-pressed={locale === loc}
         >
-          {loc.toUpperCase()}
+          {loc}
         </button>
       ))}
     </div>

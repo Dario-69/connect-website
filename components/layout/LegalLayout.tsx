@@ -1,153 +1,215 @@
-"use client";
-
+import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import { SplitWords } from "@/components/motion/SplitWords";
+import type { LegalDocument, LegalPageKey } from "@/types/legal";
 
-const EMAIL_REGEX = /([\w.-]+@[\w.-]+\.\w+)/g;
-const URL_REGEX = /(https?:\/\/[^\s]+)/g;
+const TOKEN =
+  /([\w.+-]+@[\w-]+\.[\w.]+|https?:\/\/[^\s]+|www\.[\w-]+\.[a-z]{2,}[^\s]*)/g;
+const linkClass =
+  "font-medium text-ink underline decoration-yellow decoration-2 underline-offset-4 hover:decoration-ink";
 
-function linkifyText(text: string) {
-  const parts = text.split(EMAIL_REGEX);
+/** Les trois documents, pour passer de l'un à l'autre depuis l'en-tête. */
+const DOCUMENTS: { key: LegalPageKey; href: string }[] = [
+  { key: "privacy", href: "/privacy" },
+  { key: "terms", href: "/terms" },
+  { key: "mentions", href: "/legal-notice" },
+];
 
-  return parts.map((part, index) => {
-    if (EMAIL_REGEX.test(part)) {
-      EMAIL_REGEX.lastIndex = 0;
-      return (
-        <a
-          key={`${part}-${index}`}
-          href={`mailto:${part}`}
-          className="text-violet underline-offset-2 hover:underline"
-        >
-          {part}
-        </a>
-      );
-    }
+const NUMBER_TONES = ["bg-yellow", "bg-blue", "bg-red", "bg-green"];
 
-    EMAIL_REGEX.lastIndex = 0;
-
-    const urlParts = part.split(URL_REGEX);
-    return urlParts.map((segment, urlIndex) => {
-      if (URL_REGEX.test(segment)) {
-        URL_REGEX.lastIndex = 0;
+/** Rend les emails et adresses web cliquables. */
+function Linkify({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(TOKEN).map((part, index) => {
+        if (index % 2 === 0) return part;
+        const href = part.includes("@")
+          ? `mailto:${part}`
+          : part.startsWith("http")
+            ? part
+            : `https://${part}`;
+        const external = !part.includes("@");
         return (
           <a
-            key={`${segment}-${index}-${urlIndex}`}
-            href={segment}
-            className="text-violet underline-offset-2 hover:underline"
-            target="_blank"
-            rel="noopener noreferrer"
+            key={index}
+            href={href}
+            className={linkClass}
+            {...(external
+              ? { target: "_blank", rel: "noopener noreferrer" }
+              : {})}
           >
-            {segment}
+            {part}
           </a>
         );
-      }
-      URL_REGEX.lastIndex = 0;
-      return segment;
-    });
-  });
-}
-
-type LegalParagraphProps = {
-  text: string;
-  privacyLink?: boolean;
-};
-
-function LegalParagraph({ text, privacyLink }: LegalParagraphProps) {
-  if (privacyLink && text.includes("politique de confidentialité")) {
-    const [before, after] = text.split("politique de confidentialité");
-    return (
-      <p className="text-sm leading-relaxed text-graphite/70">
-        {before}
-        <Link
-          href="/privacy"
-          className="text-violet underline-offset-2 hover:underline"
-        >
-          politique de confidentialité
-        </Link>
-        {after}
-      </p>
-    );
-  }
-
-  if (privacyLink && text.includes("privacy policy")) {
-    const [before, after] = text.split("privacy policy");
-    return (
-      <p className="text-sm leading-relaxed text-graphite/70">
-        {before}
-        <Link
-          href="/privacy"
-          className="text-violet underline-offset-2 hover:underline"
-        >
-          privacy policy
-        </Link>
-        {after}
-      </p>
-    );
-  }
-
-  return (
-    <p className="text-sm leading-relaxed text-graphite/70">{linkifyText(text)}</p>
+      })}
+    </>
   );
 }
 
-type LegalLayoutProps = {
-  title: string;
-  lastUpdated: string;
-  sections: {
-    title: string;
-    paragraphs: string[];
-    items?: string[];
-    paragraphsAfter?: string[];
-  }[];
-};
+const slug = (index: number) => `section-${index + 1}`;
 
-export function LegalLayout({ title, lastUpdated, sections }: LegalLayoutProps) {
+/**
+ * Pages légales : on y vient pour chercher une réponse précise. Onglets entre les trois documents,
+ * sommaire numéroté (collant sur ordinateur, repliable sur mobile), chaque partie avec son numéro en couleur.
+ * Le texte juridique reste complet.
+ */
+export async function LegalLayout({
+  title,
+  lastUpdated,
+  intro,
+  sections,
+  locale,
+  current,
+}: LegalDocument & { locale: string; current: LegalPageKey }) {
+  const t = await getTranslations({ locale, namespace: "pages.legal" });
+
+  const toc = (
+    <ol className="space-y-1">
+      {sections.map((section, index) => (
+        <li key={section.title}>
+          <a
+            href={`#${slug(index)}`}
+            className="flex items-baseline gap-3 rounded-2xl px-3 py-2 text-base leading-snug text-ink/70 transition-colors hover:bg-cream hover:text-ink"
+          >
+            <span className="w-6 shrink-0 text-sm font-medium text-ink/40">
+              {index + 1}
+            </span>
+            {section.title}
+          </a>
+        </li>
+      ))}
+    </ol>
+  );
+
   return (
     <>
-      <article className="section-padding border-t border-gray">
-        <div className="container-main mx-auto max-w-3xl">
-          <header className="mb-10 border-b border-gray pb-8">
-            <h1 className="font-heading text-3xl font-bold text-graphite sm:text-4xl">
-              {title}
-            </h1>
-            <p className="mt-4 text-sm text-graphite/50">{lastUpdated}</p>
-          </header>
+      <section className="bg-white pb-16 pt-[calc(var(--section-padding-y)*0.6)]">
+        <div className="container-main max-lg:text-center">
+          <nav
+            data-anim="up"
+            aria-label={t("toc")}
+            className="inline-flex flex-wrap justify-center gap-1 rounded-full bg-cream p-1.5"
+          >
+            {DOCUMENTS.map((doc) => (
+              <Link
+                key={doc.key}
+                href={doc.href}
+                aria-current={doc.key === current ? "page" : undefined}
+                className={`rounded-full px-5 py-2.5 text-sm font-medium transition-colors sm:text-base ${
+                  doc.key === current
+                    ? "bg-ink text-white"
+                    : "text-ink hover:bg-white"
+                }`}
+              >
+                {t(`${doc.key}.meta.title`)}
+              </Link>
+            ))}
+          </nav>
+          <h1
+            data-anim="words"
+            className="display mx-auto mt-14 max-w-5xl text-[clamp(3.25rem,8vw,7rem)] text-ink lg:mx-0"
+          >
+            <SplitWords text={title} />
+          </h1>
+          <p
+            data-anim="up"
+            data-delay="0.3"
+            className="mt-8 inline-flex rounded-full bg-yellow px-4 py-1.5 text-sm font-medium text-ink"
+          >
+            {lastUpdated}
+          </p>
+          {intro ? (
+            <p
+              data-anim="up"
+              data-delay="0.4"
+              className="mx-auto mt-8 max-w-2xl text-xl leading-snug text-ink lg:mx-0"
+            >
+              {intro}
+            </p>
+          ) : null}
+        </div>
+      </section>
 
-          <div className="space-y-10">
-            {sections.map((section) => (
-              <section key={section.title}>
-                <h2 className="font-heading text-xl font-bold text-graphite">
-                  {section.title}
-                </h2>
-                <div className="mt-4 space-y-4">
-                  {section.paragraphs.map((paragraph, index) => (
-                    <LegalParagraph
-                      key={`${section.title}-p-${index}`}
-                      text={paragraph}
-                      privacyLink={
-                        section.title.includes("Données personnelles") ||
-                        section.title.includes("Personal data")
-                      }
-                    />
+      <section className="bg-white pb-[var(--section-padding-y)]">
+        <div className="container-main grid gap-12 lg:grid-cols-[300px_1fr] lg:gap-20">
+          {/* Sommaire : repliable sur mobile, collant sur ordinateur */}
+          <details className="group rounded-3xl bg-cream p-2 lg:hidden">
+            <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-3 font-medium text-ink [&::-webkit-details-marker]:hidden">
+              {t("toc")}
+              <span
+                className="text-xl transition-transform group-open:rotate-45"
+                aria-hidden
+              >
+                +
+              </span>
+            </summary>
+            <div className="pb-2">{toc}</div>
+          </details>
+          <nav
+            aria-label={t("toc")}
+            className="hidden rounded-3xl bg-cream p-3 lg:sticky lg:top-28 lg:block lg:max-h-[calc(100svh-8rem)] lg:self-start lg:overflow-y-auto"
+          >
+            {toc}
+          </nav>
+
+          <div className="max-w-2xl space-y-16">
+            {sections.map((section, index) => (
+              <section
+                key={section.title}
+                id={slug(index)}
+                data-anim="up"
+                className="scroll-mt-28"
+              >
+                <div className="flex items-center gap-4">
+                  <span
+                    className={`display flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-2xl text-ink ${NUMBER_TONES[index % NUMBER_TONES.length]}`}
+                    aria-hidden
+                  >
+                    {index + 1}
+                  </span>
+                  <h2 className="display text-3xl text-ink sm:text-4xl">
+                    {section.title}
+                  </h2>
+                </div>
+                <div className="mt-6 space-y-5 text-lg leading-relaxed text-ink/80">
+                  {section.paragraphs.map((paragraph) => (
+                    <p key={paragraph}>
+                      <Linkify text={paragraph} />
+                    </p>
                   ))}
                   {section.items?.length ? (
-                    <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-graphite/70">
+                    <ul className="space-y-3 rounded-3xl bg-cream p-6 sm:p-8">
                       {section.items.map((item) => (
-                        <li key={item.slice(0, 48)}>{linkifyText(item)}</li>
+                        <li key={item} className="flex gap-4">
+                          <span
+                            className="mt-[0.6em] h-2 w-2 shrink-0 rounded-full bg-ink"
+                            aria-hidden
+                          />
+                          <span>
+                            <Linkify text={item} />
+                          </span>
+                        </li>
                       ))}
                     </ul>
                   ) : null}
-                  {section.paragraphsAfter?.map((paragraph, index) => (
-                    <LegalParagraph
-                      key={`${section.title}-pa-${index}`}
-                      text={paragraph}
-                    />
+                  {section.paragraphsAfter?.map((paragraph) => (
+                    <p key={paragraph}>
+                      <Linkify text={paragraph} />
+                    </p>
                   ))}
+                  {section.link ? (
+                    <p>
+                      <Link href={section.link.href} className={linkClass}>
+                        {section.link.label} →
+                      </Link>
+                    </p>
+                  ) : null}
                 </div>
               </section>
             ))}
           </div>
         </div>
-      </article>
+      </section>
     </>
   );
 }

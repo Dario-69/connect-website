@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { useTranslations } from "next-intl";
-import { Link, usePathname } from "@/i18n/navigation";
+import { Link } from "@/i18n/navigation";
 import { LocaleSwitcher } from "@/components/layout/LocaleSwitcher";
 import { Logo } from "@/components/layout/Logo";
 import { LinkButton } from "@/components/ui/Button";
@@ -16,19 +16,19 @@ function MenuIcon({ open }: { open: boolean }) {
     <span className="relative block h-5 w-6" aria-hidden>
       <span
         className={cn(
-          "absolute left-0 block h-0.5 w-6 bg-graphite transition-all duration-200",
+          "absolute left-0 block h-0.5 w-6 bg-ink transition-all duration-200",
           open ? "top-2.5 rotate-45" : "top-1",
         )}
       />
       <span
         className={cn(
-          "absolute left-0 top-2.5 block h-0.5 w-6 bg-graphite transition-all duration-200",
+          "absolute left-0 top-2.5 block h-0.5 w-6 bg-ink transition-all duration-200",
           open ? "opacity-0" : "opacity-100",
         )}
       />
       <span
         className={cn(
-          "absolute left-0 block h-0.5 w-6 bg-graphite transition-all duration-200",
+          "absolute left-0 block h-0.5 w-6 bg-ink transition-all duration-200",
           open ? "top-2.5 -rotate-45" : "top-4",
         )}
       />
@@ -38,19 +38,15 @@ function MenuIcon({ open }: { open: boolean }) {
 
 export function MobileMenu() {
   const [open, setOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
-  const pathname = usePathname();
+  // Vrai seulement côté navigateur, pour le portail.
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
   const tNav = useTranslations("nav");
   const tCommon = useTranslations("common");
   const tMenu = useTranslations("common.mobileMenu");
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
 
   useEffect(() => {
     if (!open) return;
@@ -85,11 +81,11 @@ export function MobileMenu() {
                   exit={{ opacity: 0, y: -12 }}
                   transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  <div className="flex h-[72px] shrink-0 items-center justify-between border-b border-gray px-4">
-                    <Logo showWordmark />
+                  <div className="flex h-[72px] shrink-0 items-center justify-between border-b border-line px-4">
+                    <Logo />
                     <button
                       type="button"
-                      className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-gray"
+                      className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line"
                       aria-label={tMenu("close")}
                       onClick={() => setOpen(false)}
                     >
@@ -108,7 +104,7 @@ export function MobileMenu() {
                         >
                           <Link
                             href={item.href}
-                            className="block rounded-xl px-3 py-4 text-xl font-medium text-graphite transition-colors hover:bg-violet/5 hover:text-violet"
+                            className="block rounded-xl px-3 py-4 display text-4xl text-ink transition-colors hover:bg-yellow-soft"
                             onClick={() => setOpen(false)}
                           >
                             {tNav(item.key)}
@@ -117,10 +113,10 @@ export function MobileMenu() {
                       ))}
                     </ul>
 
-                    <div className="mt-auto space-y-4 border-t border-gray pt-6 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
+                    <div className="mt-auto space-y-4 border-t border-line pt-6 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
                       <LocaleSwitcher className="w-full justify-center" />
                       <LinkButton
-                        href="/telecharger"
+                        href="/download"
                         className="w-full justify-center"
                         size="md"
                       >
@@ -140,7 +136,7 @@ export function MobileMenu() {
     <>
       <button
         type="button"
-        className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-gray transition-colors hover:border-violet md:hidden"
+        className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line transition-colors hover:border-ink md:hidden"
         aria-expanded={open}
         aria-controls="mobile-menu"
         aria-label={open ? tMenu("close") : tMenu("open")}
