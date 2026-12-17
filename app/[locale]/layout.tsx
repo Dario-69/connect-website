@@ -1,7 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
-import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
+import {
+  getMessages,
+  getTranslations,
+  setRequestLocale,
+} from "next-intl/server";
 import { hasLocale } from "next-intl";
 import { routing, type Locale } from "@/i18n/routing";
 import { fontVariables } from "@/lib/fonts";
@@ -13,7 +17,16 @@ import { AppProviders } from "@/components/providers/AppProviders";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { ScrollAnimations } from "@/components/motion/ScrollAnimations";
+import { WebMcpTools } from "@/components/agents/WebMcpTools";
 import "../globals.css";
+
+const CLIENT_NAMESPACES = ["common", "nav", "footer"] as const;
+
+function pick(messages: Record<string, unknown>, keys: readonly string[]) {
+  return Object.fromEntries(
+    keys.filter((key) => key in messages).map((key) => [key, messages[key]]),
+  );
+}
 
 type LocaleLayoutProps = {
   children: React.ReactNode;
@@ -59,7 +72,10 @@ export default async function LocaleLayout({
   }
 
   setRequestLocale(locale);
-  const messages = await getMessages();
+  const allMessages = await getMessages();
+  // Le navigateur ne reçoit que les textes des composants client (en-tête, menu, pied de page,
+  // boutons des stores) : le reste est rendu côté serveur et n'alourdit pas la page.
+  const messages = pick(allMessages, CLIENT_NAMESPACES);
   const t = await getTranslations({ locale, namespace: "metadata" });
 
   return (
@@ -73,7 +89,11 @@ export default async function LocaleLayout({
           }}
         />
         <noscript>
-          <style>{".anim [data-anim]{opacity:1!important;visibility:visible!important;clip-path:none!important}.anim .w>span{transform:none!important}"}</style>
+          <style>
+            {
+              ".anim [data-anim]{opacity:1!important;visibility:visible!important;clip-path:none!important}.anim .w>span{transform:none!important}"
+            }
+          </style>
         </noscript>
       </head>
       <body className={`${fontVariables} font-body antialiased`}>
@@ -86,6 +106,7 @@ export default async function LocaleLayout({
               <Footer />
             </div>
             <ScrollAnimations />
+            <WebMcpTools />
           </AppProviders>
         </NextIntlClientProvider>
       </body>

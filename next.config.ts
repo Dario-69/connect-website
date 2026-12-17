@@ -29,6 +29,9 @@ const MOVED: Record<string, string> = {
 const nextConfig: NextConfig = {
   images: {
     qualities: [75, 90],
+    // Moins de tailles proposées = des srcset plus courts dans chaque page.
+    deviceSizes: [640, 828, 1080, 1440, 1920, 2560, 3840],
+    imageSizes: [96, 256, 384],
     formats: ["image/avif", "image/webp"],
     // En développement, l'optimiseur de Next bloque une taille d'image pour de bon quand un
     // rechargement interrompt sa conversion : on sert les photos telles quelles. La production
