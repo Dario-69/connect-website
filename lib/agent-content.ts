@@ -6,6 +6,8 @@ import termsFr from "@/content/legal/fr/terms.json";
 import termsEn from "@/content/legal/en/terms.json";
 import noticeFr from "@/content/legal/fr/legal-notice.json";
 import noticeEn from "@/content/legal/en/legal-notice.json";
+import childFr from "@/content/legal/fr/child-safety.json";
+import childEn from "@/content/legal/en/child-safety.json";
 import { APP_STORE_URL, HELP_EMAIL, PLAY_STORE_URL } from "@/lib/constants";
 import { localizedPath } from "@/lib/metadata";
 import { INDEXED_PATHS, SITE_NAME, SITE_URL } from "@/lib/site";
@@ -22,8 +24,8 @@ type Json = string | number | boolean | null | Json[] | { [key: string]: Json };
 const MESSAGES = { fr, en } as unknown as Record<Locale, Record<string, Json>>;
 
 const LEGAL: Record<Locale, Record<string, LegalDocument>> = {
-  fr: { "/privacy": privacyFr, "/terms": termsFr, "/legal-notice": noticeFr },
-  en: { "/privacy": privacyEn, "/terms": termsEn, "/legal-notice": noticeEn },
+  fr: { "/privacy": privacyFr, "/terms": termsFr, "/legal-notice": noticeFr, "/child-safety": childFr },
+  en: { "/privacy": privacyEn, "/terms": termsEn, "/legal-notice": noticeEn, "/child-safety": childEn },
 };
 
 /** Chemin (sans langue) → clé dans `pages` des messages. */

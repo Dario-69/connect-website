@@ -29,6 +29,7 @@ export const INDEXED_PATHS = [
   "/privacy",
   "/terms",
   "/legal-notice",
+  "/child-safety",
 ] as const;
 
 export const THEME_COLOR = "#FEC410";

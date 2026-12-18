@@ -15,4 +15,4 @@ export type LegalDocument = {
 };
 
 /** Clé dans `pages.legal` (méta) */
-export type LegalPageKey = "mentions" | "privacy" | "terms";
+export type LegalPageKey = "mentions" | "privacy" | "terms" | "childSafety";

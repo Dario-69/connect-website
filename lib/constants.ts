@@ -42,6 +42,7 @@ export const FOOTER_LEGAL_NAV: NavItem[] = [
   { key: "privacy", href: "/privacy" },
   { key: "terms", href: "/terms" },
   { key: "legal", href: "/legal-notice" },
+  { key: "childSafety", href: "/child-safety" },
   { key: "deleteAccount", href: "/delete-account" },
 ];
 

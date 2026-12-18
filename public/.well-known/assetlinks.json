@@ -1,11 +1,15 @@
 [
   {
-    "relation": ["delegate_permission/common.handle_all_urls"],
+    "relation": [
+      "delegate_permission/common.handle_all_urls",
+      "delegate_permission/common.get_login_creds"
+    ],
     "target": {
       "namespace": "android_app",
       "package_name": "com.datkominformatics.connect",
       "sha256_cert_fingerprints": [
-        "C7:F2:72:EE:84:44:6F:08:23:2A:11:7C:94:2E:24:CA:1F:D8:A3:66:B9:7E:21:18:A8:C4:3B:CA:59:BB:A3:4E"
+        "C7:F2:72:EE:84:44:6F:08:23:2A:11:7C:94:2E:24:CA:1F:D8:A3:66:B9:7E:21:18:A8:C4:3B:CA:59:BB:A3:4E",
+        "6A:93:08:04:AC:1F:7B:D6:77:1B:57:D3:7D:8D:B6:A7:84:F2:5E:40:3C:0D:65:E5:02:43:28:B0:BF:DD:8D:A3"
       ]
     }
   }

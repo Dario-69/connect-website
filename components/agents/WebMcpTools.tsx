@@ -38,6 +38,7 @@ const PAGES = [
   "/privacy",
   "/terms",
   "/legal-notice",
+  "/child-safety",
 ];
 
 export function WebMcpTools() {
@@ -107,7 +108,7 @@ export function WebMcpTools() {
       {
         name: "read_page",
         description:
-          "Read a page of the Connect Now website as Markdown. Pages: home (''), /safety, /help, /download, /delete-account, /about, /press, /cities, /privacy, /terms, /legal-notice.",
+          "Read a page of the Connect Now website as Markdown. Pages: home (''), /safety, /help, /download, /delete-account, /about, /press, /cities, /privacy, /terms, /legal-notice, /child-safety.",
         inputSchema: {
           type: "object",
           properties: {

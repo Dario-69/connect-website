@@ -8,11 +8,12 @@ const TOKEN =
 const linkClass =
   "font-medium text-ink underline decoration-yellow decoration-2 underline-offset-4 hover:decoration-ink";
 
-/** Les trois documents, pour passer de l'un à l'autre depuis l'en-tête. */
+/** Les documents, pour passer de l'un à l'autre depuis l'en-tête. */
 const DOCUMENTS: { key: LegalPageKey; href: string }[] = [
   { key: "privacy", href: "/privacy" },
   { key: "terms", href: "/terms" },
   { key: "mentions", href: "/legal-notice" },
+  { key: "childSafety", href: "/child-safety" },
 ];
 
 const NUMBER_TONES = ["bg-yellow", "bg-blue", "bg-red", "bg-green"];

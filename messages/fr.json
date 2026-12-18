@@ -205,7 +205,8 @@
     "deleteAccount": "Supprimer mon compte",
     "copyright": "© {year} Connect Now. Tous droits réservés.",
     "madeIn": "Une app de Datkom Informatics.",
-    "companyTitle": "Nous"
+    "companyTitle": "Nous",
+    "childSafety": "Protection des enfants"
   },
   "pages": {
     "legal": {
@@ -226,6 +227,12 @@
         "meta": {
           "title": "Mentions légales",
           "description": "Éditeur, hébergement et crédits de Connect Now."
+        }
+      },
+      "childSafety": {
+        "meta": {
+          "title": "Protection des enfants",
+          "description": "Les normes de Connect Now contre l'exploitation et les abus sexuels sur mineurs : interdictions, signalement, traitement et contact."
         }
       }
     },

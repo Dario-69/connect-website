@@ -205,7 +205,8 @@
     "deleteAccount": "Delete my account",
     "copyright": "© {year} Connect Now. All rights reserved.",
     "madeIn": "An app by Datkom Informatics.",
-    "companyTitle": "Company"
+    "companyTitle": "Company",
+    "childSafety": "Child safety"
   },
   "pages": {
     "legal": {
@@ -226,6 +227,12 @@
         "meta": {
           "title": "Legal notice",
           "description": "Publisher, hosting and credits for Connect Now."
+        }
+      },
+      "childSafety": {
+        "meta": {
+          "title": "Child safety",
+          "description": "Connect Now's standards against child sexual abuse and exploitation: what is prohibited, how to report, what we do and who to contact."
         }
       }
     },

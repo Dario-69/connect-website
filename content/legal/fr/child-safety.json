@@ -1,0 +1,65 @@
+{
+  "title": "Normes de protection des enfants",
+  "lastUpdated": "Dernière mise à jour : 18 décembre 2026",
+  "intro": "Connect Now applique une tolérance zéro envers l'exploitation et les abus sexuels sur mineurs (en anglais CSAE, pour child sexual abuse and exploitation). Ces normes s'appliquent à l'app Connect Now, au site connectnow.fr et à toute personne qui les utilise.",
+  "sections": [
+    {
+      "title": "Ce qui est interdit",
+      "paragraphs": [
+        "Sur Connect Now, il est strictement interdit :"
+      ],
+      "items": [
+        "de publier, partager, demander ou conserver tout contenu d'abus sexuel sur mineur (CSAM), réel, dessiné ou généré ;",
+        "de chercher à entrer en contact avec un mineur à des fins sexuelles (pédopiégeage ou grooming) ;",
+        "de sexualiser un mineur, par des mots, des images ou des comportements ;",
+        "de menacer ou de faire chanter un mineur, y compris pour obtenir des images (sextorsion) ;",
+        "de faciliter la traite ou l'exploitation d'un mineur ;",
+        "d'utiliser une sortie Connect Now pour approcher un mineur."
+      ],
+      "paragraphsAfter": [
+        "Toute infraction entraîne la suppression immédiate et définitive du compte, sans avertissement préalable."
+      ]
+    },
+    {
+      "title": "Réservé aux adultes",
+      "paragraphs": [],
+      "items": [
+        "Connect Now est réservé aux personnes de 18 ans et plus. La date de naissance est demandée à l'inscription et ne peut plus être modifiée ensuite.",
+        "Chaque numéro de téléphone est vérifié avant la première demande de sortie.",
+        "Si nous apprenons qu'un compte appartient à une personne mineure, il est supprimé.",
+        "Les sorties ont lieu en groupe, dans des lieux publics. Il n'y a ni profils à parcourir ni messages privés entre inconnus."
+      ]
+    },
+    {
+      "title": "Signaler",
+      "paragraphs": [
+        "Dans l'app, tu peux signaler une personne ou un message à tout moment, pendant ou après une sortie. Le signalement est discret : la personne signalée n'est pas prévenue.",
+        "Sans l'app, ou pour tout signalement lié à la sécurité d'un mineur, écris à hello@connectnow.fr. Indique ce que tu as vu, quand, et le nom ou le numéro du compte concerné si tu l'as.",
+        "Si un enfant est en danger immédiat, appelle d'abord le 17 ou le 112. En France, tu peux aussi appeler le 119 (Allô Enfance en Danger) ou faire un signalement sur internet-signalement.gouv.fr (PHAROS)."
+      ]
+    },
+    {
+      "title": "Ce que nous faisons",
+      "paragraphs": [],
+      "items": [
+        "Chaque signalement lié à la sécurité d'un mineur est examiné en priorité par l'équipe.",
+        "Le contenu en cause est retiré et le compte est suspendu pendant l'examen, puis supprimé définitivement si l'infraction est confirmée.",
+        "Nous conservons les éléments nécessaires à l'enquête, dans le respect de la loi, et les transmettons aux autorités compétentes.",
+        "Tout contenu d'abus sexuel sur mineur avéré est signalé aux autorités françaises (PHAROS) et, si nécessaire, aux organismes internationaux compétents, dont le NCMEC.",
+        "Nous coopérons avec les forces de l'ordre qui enquêtent sur ces faits."
+      ]
+    },
+    {
+      "title": "Respect de la loi",
+      "paragraphs": [
+        "Connect Now respecte les lois sur la protection des enfants qui s'appliquent en France et dans l'Union européenne, et les règles des stores sur lesquels l'app est distribuée, dont les normes de sécurité des enfants de Google Play."
+      ]
+    },
+    {
+      "title": "Contact",
+      "paragraphs": [
+        "La personne chargée des questions de protection des enfants chez Connect Now est joignable à hello@connectnow.fr. Elle peut parler des pratiques de l'app en matière de prévention et de traitement des contenus d'abus sexuels sur mineurs."
+      ]
+    }
+  ]
+}

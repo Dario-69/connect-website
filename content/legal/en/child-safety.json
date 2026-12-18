@@ -1,0 +1,65 @@
+{
+  "title": "Child safety standards",
+  "lastUpdated": "Last updated: December 18, 2026",
+  "intro": "Connect Now has zero tolerance for child sexual abuse and exploitation (CSAE). These standards apply to the Connect Now app, the connectnow.fr website and everyone who uses them.",
+  "sections": [
+    {
+      "title": "What is prohibited",
+      "paragraphs": [
+        "On Connect Now, it is strictly forbidden to:"
+      ],
+      "items": [
+        "post, share, request or keep any child sexual abuse material (CSAM), whether real, drawn or generated;",
+        "try to contact a minor for sexual purposes (grooming);",
+        "sexualize a minor, through words, images or behavior;",
+        "threaten or blackmail a minor, including to obtain images (sextortion);",
+        "facilitate the trafficking or exploitation of a minor;",
+        "use a Connect Now outing to approach a minor."
+      ],
+      "paragraphsAfter": [
+        "Any violation leads to the immediate and permanent removal of the account, without prior warning."
+      ]
+    },
+    {
+      "title": "Adults only",
+      "paragraphs": [],
+      "items": [
+        "Connect Now is for people aged 18 and over. Date of birth is requested at sign-up and cannot be changed afterwards.",
+        "Every phone number is verified before the first outing request.",
+        "If we learn that an account belongs to a minor, it is deleted.",
+        "Outings happen in groups, in public places. There are no profiles to browse and no private messages between strangers."
+      ]
+    },
+    {
+      "title": "Reporting",
+      "paragraphs": [
+        "In the app, you can report a person or a message at any time, during or after an outing. Reports are discreet: the reported person is not notified.",
+        "Without the app, or for any report about a child's safety, email hello@connectnow.fr. Tell us what you saw, when, and the name or number of the account involved if you have it.",
+        "If a child is in immediate danger, call the police first (17 or 112 in France). In France you can also call 119 (Allô Enfance en Danger) or report online at internet-signalement.gouv.fr (PHAROS)."
+      ]
+    },
+    {
+      "title": "What we do",
+      "paragraphs": [],
+      "items": [
+        "Every report about a child's safety is reviewed by the team as a priority.",
+        "The content involved is removed and the account is suspended during the review, then permanently deleted if the violation is confirmed.",
+        "We keep the information needed for an investigation, as the law allows, and pass it on to the relevant authorities.",
+        "Confirmed child sexual abuse material is reported to the French authorities (PHAROS) and, where needed, to the relevant international bodies, including NCMEC.",
+        "We cooperate with law enforcement investigating these offenses."
+      ]
+    },
+    {
+      "title": "Compliance with the law",
+      "paragraphs": [
+        "Connect Now complies with the child safety laws that apply in France and the European Union, and with the rules of the stores that distribute the app, including Google Play's child safety standards."
+      ]
+    },
+    {
+      "title": "Contact",
+      "paragraphs": [
+        "The person in charge of child safety at Connect Now can be reached at hello@connectnow.fr. They can speak to the app's practices for preventing and handling child sexual abuse material."
+      ]
+    }
+  ]
+}

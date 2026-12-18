@@ -21,7 +21,7 @@ export async function getPageMetadata(
 
 export async function getLegalMetadata(
   locale: string,
-  pageKey: "mentions" | "privacy" | "terms",
+  pageKey: "mentions" | "privacy" | "terms" | "childSafety",
   path: string,
 ): Promise<Metadata> {
   return getPageMetadata(locale, `pages.legal.${pageKey}`, path);
